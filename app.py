@@ -71,6 +71,7 @@ for folder_path in [SystemConfig.UPLOAD_FOLDER, SystemConfig.DATA_FOLDER,
 
 # Flask Kernel Initialization
 app = Flask(__name__)
+supabase: Client = create_client(SystemConfig.SUPABASE_URL, SystemConfig.SUPABASE_KEY)
 app.config.from_object(SystemConfig)
 
 # Multi-Channel Logging Configuration
@@ -296,16 +297,33 @@ class AIPlacementEngine:
         modifier = (profile['Internships'] * 5) + (profile['Projects'] * 3)
         final_prob = min(max(base_score + modifier, 0), 100)
         return round(final_prob, 2)
-
-    def persist_result(self, profile, prob):
-        """Asynchronously writes results to the master log."""
+def persist_result(self, profile, prob):
+        """Asynchronously writes results to Supabase Cloud Database."""
         status = "ELITE" if prob >= 75 else "STRONG" if prob >= 50 else "DEVELOPING"
-        log_data = {**profile, "Probability": prob, "Status": status, "Timestamp": datetime.now()}
-        df = pd.DataFrame([log_data])
-        df.to_csv(SystemConfig.LOG_FILE, mode='a', index=False, header=not os.path.exists(SystemConfig.LOG_FILE))
+        
+        # 1. Prepare the Data Payload 
+        # Ensure these keys match your Supabase column names EXACTLY
+        candidate_data = {
+            "name": profile.get('name', 'Anonymous'),
+            "cgpa": float(profile.get('CGPA', 0)),
+            "technical": int(profile.get('Technical', 0)),
+            "aptitude": int(profile.get('Aptitude', 0)),
+            "communication": int(profile.get('Communication', 0)),
+            "projects": int(profile.get('Projects', 0)),
+            "internships": int(profile.get('Internships', 0)),
+            "score": float(prob),
+            "status": status
+            # 'created_at' is handled automatically by Supabase if set to now()
+        }
 
-# Initialize Global Application Engines
-ai_kernel = AIPlacementEngine()
+        # 2. Execute Cloud Insert
+        try:
+            response = supabase.table("candidates").insert(candidate_data).execute()
+            logger.info(f"Cloud Sync Successful: {candidate_data['name']} saved to Supabase.")
+            return response
+        except Exception as e:
+            logger.error(f"Supabase Sync Failed: {e}")
+            return None
 
 # ==============================================================================
 # 4. PRIMARY APPLICATION ROUTING (WEB LAYER)
