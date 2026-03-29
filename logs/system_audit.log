@@ -1,0 +1,749 @@
+2026-03-21 16:33:05,951 [INFO] PlacementPro_Kernel: System Boot: Placement Pro Enterprise Starting...
+2026-03-21 16:33:06,009 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.245.56.178:5000
+2026-03-21 16:33:06,010 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-21 16:33:06,013 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:33:13,665 [INFO] PlacementPro_Kernel: System Boot: Placement Pro Enterprise Starting...
+2026-03-21 16:33:13,733 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:33:13,752 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:33:14,033 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:33:14] "GET / HTTP/1.1" 200 -
+2026-03-21 16:33:14,316 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:33:14] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-21 16:33:18,748 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:33:18] "POST /predict HTTP/1.1" 200 -
+2026-03-21 16:33:23,166 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:33:23] "GET /roadmap/1.83/Software%20Engineer HTTP/1.1" 200 -
+2026-03-21 16:33:44,984 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:33:45,494 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:37:02,181 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:40:03,540 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:41:06,170 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:41:11,465 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:41:11,473 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:41:11,503 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:41:11,513 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:42:19,391 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:42:19,949 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:42:25,501 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:42:25,513 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:42:25,541 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:42:25,549 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:45:45,955 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:45:46,477 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:45:52,081 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:45:52,087 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:45:52,111 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:45:52,118 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:46:32,834 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:46:33,397 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:46:39,360 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:46:39,373 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:46:39,403 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:46:39,408 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:47:12,723 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:47:13,266 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:47:18,166 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:47:18,182 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:47:18,225 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:47:18,236 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:47:29,028 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:47:29,034 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:47:29,084 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.245.56.178:5000
+2026-03-21 16:47:29,108 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-21 16:47:29,113 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:47:34,597 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:47:34,611 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:47:34,641 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:47:34,649 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:47:39,958 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:47:39] "GET / HTTP/1.1" 200 -
+2026-03-21 16:47:40,325 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:47:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-21 16:47:43,541 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0656s
+2026-03-21 16:47:43,737 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:47:43] "POST /predict HTTP/1.1" 200 -
+2026-03-21 16:47:46,730 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:47:46] "[33mGET /roadmap/1.83/ HTTP/1.1[0m" 404 -
+2026-03-21 16:47:53,288 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:47:53] "[33mGET /interview/45/6 HTTP/1.1[0m" 404 -
+2026-03-21 16:49:06,734 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:49:06] "GET / HTTP/1.1" 200 -
+2026-03-21 16:52:14,200 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:52:32,000 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:52:32,021 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:52:32,094 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.245.56.178:5000
+2026-03-21 16:52:32,095 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-21 16:52:32,099 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:52:37,137 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:52:37,148 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:52:37,175 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:52:37,198 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:52:43,255 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:52:43] "GET / HTTP/1.1" 200 -
+2026-03-21 16:52:43,616 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:52:43] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-21 16:52:46,670 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0486s
+2026-03-21 16:52:46,758 [ERROR] PlacementPro_Kernel: Routing Failure in Predict: Could not build url for endpoint 'roadmap' with values ['prob', 'role']. Did you mean 'download_config_backup' instead?
+2026-03-21 16:52:46,772 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:52:46] "POST /predict HTTP/1.1" 200 -
+2026-03-21 16:52:49,423 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0404s
+2026-03-21 16:52:49,468 [ERROR] PlacementPro_Kernel: Routing Failure in Predict: Could not build url for endpoint 'roadmap' with values ['prob', 'role']. Did you mean 'download_config_backup' instead?
+2026-03-21 16:52:49,493 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:52:49] "POST /predict HTTP/1.1" 200 -
+2026-03-21 16:53:33,433 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:53:33,445 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:53:33,491 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.245.56.178:5000
+2026-03-21 16:53:33,492 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-21 16:53:33,497 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:53:41,992 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:53:42,040 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:53:42,122 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:53:42,161 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:53:42,455 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:53:42] "GET / HTTP/1.1" 200 -
+2026-03-21 16:53:42,643 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:53:42] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-21 16:53:45,108 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0803s
+2026-03-21 16:53:45,170 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:53:45] "POST /predict HTTP/1.1" 200 -
+2026-03-21 16:53:48,160 [INFO] PlacementPro_Kernel: Roadmap generated for Software Engineer at score 1.83%
+2026-03-21 16:53:48,257 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:53:48] "GET /roadmap/1.83/ HTTP/1.1" 200 -
+2026-03-21 16:53:52,741 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:53:52] "[33mGET /interview/45/6 HTTP/1.1[0m" 404 -
+2026-03-21 16:55:31,562 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:55:31] "[33mGET /interview/45/6 HTTP/1.1[0m" 404 -
+2026-03-21 16:55:32,436 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:55:32] "[33mGET /interview/45/6 HTTP/1.1[0m" 404 -
+2026-03-21 16:57:00,788 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:57:01,368 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:57:10,875 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:57:11,216 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:57:11,380 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:57:11,421 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:57:12,109 [INFO] PlacementPro_Kernel: Interview session initiated for Software Engineer | Score: 45
+2026-03-21 16:57:12,208 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:57:12] "GET /interview/45/6 HTTP/1.1" 200 -
+2026-03-21 16:57:28,023 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 16:57:28] "[33mPOST /interview-coach HTTP/1.1[0m" 404 -
+2026-03-21 16:59:08,300 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:59:08,801 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:59:13,263 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:59:13,285 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:59:13,324 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:59:13,331 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 16:59:48,695 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 16:59:49,389 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 16:59:54,963 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 16:59:54,978 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 16:59:55,002 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 16:59:55,010 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:00:50,560 [INFO] PlacementPro_Kernel: NLP Analysis: Sentiment 0.0 | Confidence 50%
+2026-03-21 17:00:50,794 [ERROR] PlacementPro_Kernel: NLP Engine Fault: 'questions' is undefined
+2026-03-21 17:00:50,970 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:00:50] "[35m[1mPOST /interview-coach HTTP/1.1[0m" 500 -
+2026-03-21 17:00:51,517 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:00:51] "GET /interview-coach?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2026-03-21 17:00:51,582 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:00:51] "GET /interview-coach?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2026-03-21 17:00:51,686 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:00:51] "GET /interview-coach?__debugger__=yes&cmd=resource&f=console.png&s=ziGwwR8g0ddB8HaIdRzU HTTP/1.1" 200 -
+2026-03-21 17:00:51,722 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:00:51] "GET /interview-coach?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2026-03-21 17:02:27,443 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:02:28,083 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:02:32,840 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:02:32,851 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:02:32,878 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:02:32,883 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:03:26,372 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:03:26] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-21 17:05:38,410 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:05:38] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-21 17:05:42,285 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:05:42] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-21 17:05:44,695 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:05:44] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-21 17:05:45,178 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:05:45] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-21 17:05:45,670 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:05:45] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-21 17:05:46,076 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:05:46] "GET /interview-coach?q=failure HTTP/1.1" 200 -
+2026-03-21 17:05:51,631 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:05:51] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-21 17:05:59,925 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:05:59] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-21 17:07:22,808 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:07:22] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-21 17:12:05,118 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:12:05] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-21 17:12:14,096 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:12:14] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-21 17:12:15,860 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:12:15] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-21 17:12:17,777 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:12:17] "GET /interview-coach?q=failure HTTP/1.1" 200 -
+2026-03-21 17:12:19,514 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:12:19] "GET /interview-coach?q=conflict HTTP/1.1" 200 -
+2026-03-21 17:12:46,631 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:12:46] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-21 17:17:57,124 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:17:57,811 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:18:06,573 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:18:06,638 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:18:06,740 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:18:06,757 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:18:07,118 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:18:07] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-21 17:18:15,768 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:18:15] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-21 17:18:19,763 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:18:19] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-21 17:18:23,373 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:18:23] "GET / HTTP/1.1" 200 -
+2026-03-21 17:20:15,273 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:20:15] "GET / HTTP/1.1" 200 -
+2026-03-21 17:20:16,933 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:20:16] "GET / HTTP/1.1" 200 -
+2026-03-21 17:20:20,384 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:20:20] "GET / HTTP/1.1" 200 -
+2026-03-21 17:20:31,098 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:20:31,108 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:20:31,166 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.245.56.178:5000
+2026-03-21 17:20:31,166 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-21 17:20:31,170 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:20:40,015 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:20:40,063 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:20:40,128 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:20:40,156 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:20:40,428 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:20:40] "GET / HTTP/1.1" 200 -
+2026-03-21 17:20:40,648 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:20:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-21 17:20:50,526 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:20:50] "[33mPOST /chat HTTP/1.1[0m" 404 -
+2026-03-21 17:21:51,946 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:21:52,719 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:22:00,984 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:22:01,028 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:22:01,068 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:22:01,080 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:22:56,395 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:22:56] "GET / HTTP/1.1" 200 -
+2026-03-21 17:22:57,923 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:22:57] "GET / HTTP/1.1" 200 -
+2026-03-21 17:22:58,135 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:22:58] "GET / HTTP/1.1" 200 -
+2026-03-21 17:22:58,322 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:22:58] "GET / HTTP/1.1" 200 -
+2026-03-21 17:22:58,514 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:22:58] "GET / HTTP/1.1" 200 -
+2026-03-21 17:22:58,682 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:22:58] "GET / HTTP/1.1" 200 -
+2026-03-21 17:23:37,380 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:23:37,392 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:23:37,459 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.245.56.178:5000
+2026-03-21 17:23:37,459 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-21 17:23:37,464 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:23:46,094 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:23:46,155 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:23:46,282 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:23:46,304 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:23:46,679 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:23:46] "GET / HTTP/1.1" 200 -
+2026-03-21 17:23:46,924 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:23:46] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-21 17:25:54,217 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:25:54] "GET / HTTP/1.1" 200 -
+2026-03-21 17:28:14,296 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:28:14] "GET / HTTP/1.1" 200 -
+2026-03-21 17:29:52,540 [INFO] PlacementPro_Kernel: Chatbot interaction - User: 'yes' | Bot: 'Awesome! How can I h...'
+2026-03-21 17:29:52,542 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:29:52] "POST /chat HTTP/1.1" 200 -
+2026-03-21 17:30:00,631 [INFO] PlacementPro_Kernel: Chatbot interaction - User: 'resume building' | Bot: 'For resumes, check o...'
+2026-03-21 17:30:00,635 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:30:00] "POST /chat HTTP/1.1" 200 -
+2026-03-21 17:30:07,748 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0374s
+2026-03-21 17:30:07,802 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:30:07] "POST /predict HTTP/1.1" 200 -
+2026-03-21 17:32:13,806 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0134s
+2026-03-21 17:32:13,997 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:32:13] "POST /predict HTTP/1.1" 200 -
+2026-03-21 17:32:49,771 [INFO] PlacementPro_Kernel: Roadmap generated for Software Engineer at score 1.83%
+2026-03-21 17:32:49,779 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:32:49] "GET /roadmap/1.83/ HTTP/1.1" 200 -
+2026-03-21 17:32:53,157 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:32:53] "GET / HTTP/1.1" 200 -
+2026-03-21 17:32:56,335 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:32:56] "GET /ats-scanner HTTP/1.1" 200 -
+2026-03-21 17:33:02,441 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:33:02] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-21 17:33:05,457 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:33:05] "[33mGET /cover-letter HTTP/1.1[0m" 404 -
+2026-03-21 17:33:11,663 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:33:11] "[33mGET /leaderboard HTTP/1.1[0m" 404 -
+2026-03-21 17:33:16,998 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:33:16] "[33mGET /prep-hub HTTP/1.1[0m" 404 -
+2026-03-21 17:33:18,850 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:33:18] "[33mGET /admin HTTP/1.1[0m" 404 -
+2026-03-21 17:34:03,618 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:34:04,477 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:34:13,169 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:34:13,208 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:34:13,267 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:34:13,280 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:34:31,651 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:34:31] "GET / HTTP/1.1" 200 -
+2026-03-21 17:34:32,797 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:34:32] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-21 17:34:35,471 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:34:35] "GET /leaderboard HTTP/1.1" 200 -
+2026-03-21 17:34:42,328 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:34:42] "GET /prep-hub HTTP/1.1" 200 -
+2026-03-21 17:34:45,192 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:34:45] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-21 17:36:06,996 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:36:07,831 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:36:14,940 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:36:14,952 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:36:14,969 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:36:14,977 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:37:44,290 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:37:44,859 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:37:51,452 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:37:51,480 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:37:51,516 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:37:51,523 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:38:55,103 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:38:55,826 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:39:03,028 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:39:03,056 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:39:03,096 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:39:03,109 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:40:33,068 [INFO] PlacementPro_Kernel: Roadmap generated for Software Engineer at score 1.83%
+2026-03-21 17:40:33,082 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:40:33] "GET /roadmap/1.83/ HTTP/1.1" 200 -
+2026-03-21 17:40:34,782 [INFO] PlacementPro_Kernel: Roadmap generated for Software Engineer at score 1.83%
+2026-03-21 17:40:34,783 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:40:34] "GET /roadmap/1.83/ HTTP/1.1" 200 -
+2026-03-21 17:40:34,932 [INFO] PlacementPro_Kernel: Roadmap generated for Software Engineer at score 1.83%
+2026-03-21 17:40:34,933 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:40:34] "GET /roadmap/1.83/ HTTP/1.1" 200 -
+2026-03-21 17:40:35,126 [INFO] PlacementPro_Kernel: Roadmap generated for Software Engineer at score 1.83%
+2026-03-21 17:40:35,127 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:40:35] "GET /roadmap/1.83/ HTTP/1.1" 200 -
+2026-03-21 17:40:39,629 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:40:39] "GET /leaderboard HTTP/1.1" 200 -
+2026-03-21 17:40:52,174 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:40:52] "GET /prep-hub HTTP/1.1" 200 -
+2026-03-21 17:41:06,066 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:41:06] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-21 17:41:13,431 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:41:13] "POST /cover-letter HTTP/1.1" 200 -
+2026-03-21 17:41:20,169 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:41:20] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-21 17:42:37,570 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:42:38,127 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:42:46,471 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:42:46,650 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:42:46,694 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:42:46,704 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:42:46,931 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:42:46] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-21 17:42:51,364 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:42:51] "POST /cover-letter HTTP/1.1" 200 -
+2026-03-21 17:42:55,379 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:42:55] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-21 17:43:17,124 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:43:17] "GET /prep-hub HTTP/1.1" 200 -
+2026-03-21 17:43:20,372 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:43:20] "GET /admin HTTP/1.1" 200 -
+2026-03-21 17:44:45,351 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-21 17:44:45,905 [INFO] werkzeug:  * Restarting with stat
+2026-03-21 17:44:51,440 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-21 17:44:51,449 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-21 17:44:51,472 [WARNING] werkzeug:  * Debugger is active!
+2026-03-21 17:44:51,477 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-21 17:44:57,335 [INFO] werkzeug: 127.0.0.1 - - [21/Mar/2026 17:44:57] "GET /admin HTTP/1.1" 200 -
+2026-03-22 10:38:24,657 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 10:38:24,708 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 10:38:24,868 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 10:38:24,869 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 10:38:24,875 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 10:38:28,981 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 10:38:28,991 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 10:38:29,012 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 10:38:29,053 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 10:38:40,326 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:38:40] "GET / HTTP/1.1" 200 -
+2026-03-22 10:38:40,549 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:38:40] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 10:38:51,477 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.6179s
+2026-03-22 10:38:51,803 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:38:51] "POST /predict HTTP/1.1" 200 -
+2026-03-22 10:38:59,331 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.1886s
+2026-03-22 10:38:59,384 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:38:59] "POST /predict HTTP/1.1" 200 -
+2026-03-22 10:39:05,235 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.4674s
+2026-03-22 10:39:05,315 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:39:05] "POST /predict HTTP/1.1" 200 -
+2026-03-22 10:39:17,179 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.3017s
+2026-03-22 10:39:17,232 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:39:17] "POST /predict HTTP/1.1" 200 -
+2026-03-22 10:39:23,249 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:39:23] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:39:54,440 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:39:54] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:42:12,785 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 10:42:13,596 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 10:43:06,058 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 10:43:06,413 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 10:43:06,529 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 10:43:06,555 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 10:43:07,421 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:07] "[35m[1mGET /interview-coach HTTP/1.1[0m" 500 -
+2026-03-22 10:43:07,446 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:07] "[35m[1mGET /interview-coach HTTP/1.1[0m" 500 -
+2026-03-22 10:43:07,527 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:07] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:43:07,962 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:07] "[36mGET /interview-coach?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-03-22 10:43:07,987 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:07] "[36mGET /interview-coach?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-03-22 10:43:08,049 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:08] "GET /interview-coach?__debugger__=yes&cmd=resource&f=console.png&s=zzU5xOcWpe8OGtgEaEHO HTTP/1.1" 200 -
+2026-03-22 10:43:08,085 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:08] "[36mGET /interview-coach?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2026-03-22 10:43:53,709 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:53] "GET / HTTP/1.1" 200 -
+2026-03-22 10:43:57,233 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:57] "[35m[1mGET /interview-coach HTTP/1.1[0m" 500 -
+2026-03-22 10:43:57,267 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:57] "[36mGET /interview-coach?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2026-03-22 10:43:57,288 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:57] "[36mGET /interview-coach?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2026-03-22 10:43:57,344 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:43:57] "[36mGET /interview-coach?__debugger__=yes&cmd=resource&f=console.png&s=zzU5xOcWpe8OGtgEaEHO HTTP/1.1[0m" 304 -
+2026-03-22 10:46:36,195 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 10:46:36,879 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 10:46:42,274 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 10:46:42,283 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 10:46:42,310 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 10:46:42,318 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 10:46:49,922 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 10:46:50,528 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 10:47:02,450 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 10:47:02,574 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 10:47:02,659 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 10:47:02,701 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 10:47:03,132 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:47:03] "GET / HTTP/1.1" 200 -
+2026-03-22 10:47:07,327 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:47:07] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:47:18,840 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:47:18] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:47:23,370 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:47:23] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:47:52,454 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:47:52] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:47:56,664 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:47:56] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:48:05,296 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:48:05] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 10:48:06,906 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:48:06] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 10:48:08,018 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:48:08] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 10:48:08,719 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:48:08] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 10:48:43,063 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:48:43] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:48:45,379 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:48:45] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-22 10:48:52,990 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:48:52] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 10:48:54,285 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:48:54] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 10:49:00,191 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:49:00] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 10:49:02,480 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:49:02] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 10:49:03,694 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:49:03] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 10:49:07,940 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:49:07] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 10:50:02,674 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:50:02] "GET / HTTP/1.1" 200 -
+2026-03-22 10:50:03,977 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 10:50:03] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 11:06:30,205 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:06:30,667 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:06:30,715 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 11:06:30,715 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 11:06:30,718 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:06:44,175 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:06:46,238 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:06:46,301 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 11:06:46,375 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 11:06:46,833 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:06:46] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-22 11:07:00,197 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:07:00] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-22 11:09:33,146 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 11:09:34,141 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:09:41,746 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:09:42,166 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:09:42,185 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 11:09:42,188 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 11:10:24,836 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 11:10:26,634 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:10:38,111 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:10:40,104 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:10:40,166 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 11:10:40,189 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 11:10:40,595 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:10:40] "GET / HTTP/1.1" 200 -
+2026-03-22 11:10:43,450 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:10:43] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 11:10:48,902 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:10:48] "[31m[1mPOST /cover-letter HTTP/1.1[0m" 405 -
+2026-03-22 11:11:12,891 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 11:11:13,689 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:11:19,212 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:11:19,227 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:11:19,260 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 11:11:19,266 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 11:18:57,020 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 11:18:57,586 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:19:03,325 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:19:04,669 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:19:04,695 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 11:19:04,704 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 11:19:51,925 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 11:19:52,737 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:51:04,470 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:51:05,919 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:51:06,006 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 11:51:06,006 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 11:51:06,010 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:51:09,240 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:51:09,888 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:51:09,895 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 11:51:09,903 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 11:51:17,211 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:51:17] "GET / HTTP/1.1" 200 -
+2026-03-22 11:51:17,452 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:51:17] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 11:51:19,905 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:51:19] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 11:52:40,802 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:52:40] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 11:53:07,270 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:53:07] "[31m[1mPOST /api/generate HTTP/1.1[0m" 400 -
+2026-03-22 11:53:15,099 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:53:15] "[31m[1mPOST /api/generate HTTP/1.1[0m" 400 -
+2026-03-22 11:53:21,519 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:53:21] "[31m[1mPOST /api/parse-jd HTTP/1.1[0m" 400 -
+2026-03-22 11:53:22,438 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:53:22] "[31m[1mPOST /api/parse-jd HTTP/1.1[0m" 400 -
+2026-03-22 11:53:24,278 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:53:24] "[31m[1mPOST /api/generate HTTP/1.1[0m" 400 -
+2026-03-22 11:54:37,358 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 11:54:38,456 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:54:42,245 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:54:44,374 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:54:44,445 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 11:54:44,466 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 11:54:44,680 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:54:44] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 11:54:46,922 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:54:46] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 11:55:06,597 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 11:55:06] "[31m[1mPOST /api/generate HTTP/1.1[0m" 400 -
+2026-03-22 11:56:08,164 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 11:56:08,969 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 11:56:12,074 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 11:56:13,382 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 11:56:13,399 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 11:56:13,402 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:04:42,917 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:04:43,732 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:15:06,767 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:15:09,968 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:15:10,052 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 12:15:10,053 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 12:15:10,058 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:15:14,732 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:15:16,875 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:15:16,898 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:15:16,906 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:22:35,836 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:22:36,499 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:22:40,285 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:22:41,793 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:22:41,809 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:22:41,821 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:22:46,335 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:22:47,052 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:22:50,735 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:22:51,731 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:22:51,752 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:22:51,757 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:37:18,377 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:37:19,995 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:37:20,094 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 12:37:20,095 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 12:37:20,101 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:37:23,921 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:37:25,672 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:37:25,692 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:37:25,700 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:38:06,197 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:38:06] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-22 12:38:06,342 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:38:06] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 12:38:08,338 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:38:08] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-22 12:38:09,363 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:38:09] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-22 12:38:09,531 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:38:09] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-22 12:39:22,062 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:39:22,815 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:39:30,800 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:39:33,585 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:39:33,626 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:39:33,638 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:39:33,814 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:39:33] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-22 12:39:33,821 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:39:33] "[33mGET / HTTP/1.1[0m" 404 -
+2026-03-22 12:42:15,760 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:42:16,484 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:42:23,490 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:42:27,673 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise
+2026-03-22 12:42:27,718 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:42:27,742 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:42:30,483 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:42:30] "[32mGET / HTTP/1.1[0m" 302 -
+2026-03-22 12:42:30,523 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:42:30] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 12:42:50,857 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:42:52,889 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise
+2026-03-22 12:42:52,955 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 12:42:52,956 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 12:42:52,961 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:42:59,561 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:43:02,431 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise
+2026-03-22 12:43:02,468 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:43:02,482 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:43:02,648 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:43:02] "[32mGET / HTTP/1.1[0m" 302 -
+2026-03-22 12:43:02,670 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:43:02] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 12:43:02,840 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:43:02] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 12:44:21,829 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:44:22,557 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:44:54,202 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:44:57,470 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise
+2026-03-22 12:44:57,528 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 12:44:57,529 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 12:44:57,533 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:45:04,910 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:45:07,624 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise
+2026-03-22 12:45:07,681 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:45:07,694 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:45:07,894 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:07] "GET / HTTP/1.1" 200 -
+2026-03-22 12:45:08,099 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:08] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 12:45:11,479 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:11] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 12:45:33,760 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:33] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 12:45:38,870 [ERROR] PlacementPro_Kernel: JD Parse Error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-03-22 12:45:38,871 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:38] "[35m[1mPOST /api/parse-jd HTTP/1.1[0m" 500 -
+2026-03-22 12:45:39,745 [ERROR] PlacementPro_Kernel: JD Parse Error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-03-22 12:45:39,746 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:39] "[35m[1mPOST /api/parse-jd HTTP/1.1[0m" 500 -
+2026-03-22 12:45:40,390 [ERROR] PlacementPro_Kernel: JD Parse Error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-03-22 12:45:40,392 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:40] "[35m[1mPOST /api/parse-jd HTTP/1.1[0m" 500 -
+2026-03-22 12:45:45,313 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:45] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 12:45:46,895 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:45:46] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 12:47:22,498 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:47:25,338 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:47:30,908 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:47:32,313 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise
+2026-03-22 12:47:32,344 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:47:32,352 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:48:17,868 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:48:17] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 12:48:43,609 [ERROR] PlacementPro_Kernel: Gemini Stream Error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods.
+2026-03-22 12:48:43,610 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:48:43] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 12:49:35,618 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:49:38,536 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:49:43,488 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:49:45,193 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise
+2026-03-22 12:49:45,213 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:49:45,217 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:50:13,599 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:50:14,473 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:50:21,432 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:50:24,213 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise
+2026-03-22 12:50:24,251 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:50:24,260 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:50:24,446 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:50:24] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 12:50:42,882 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:50:42] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 12:55:21,004 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:55:24,202 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:55:24,267 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 12:55:24,267 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 12:55:24,272 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:55:30,694 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:55:32,201 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:55:32,219 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:55:32,225 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 12:56:02,562 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:56:02] "GET / HTTP/1.1" 200 -
+2026-03-22 12:56:02,841 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:56:02] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 12:56:04,894 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:56:04] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 12:57:13,964 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:57:13] "POST /api/parse-jd HTTP/1.1" 200 -
+2026-03-22 12:57:25,311 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 12:57:25] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 12:59:04,018 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 12:59:06,936 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 12:59:14,292 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 12:59:17,612 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 12:59:17,647 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 12:59:17,656 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 13:00:05,417 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:00:05] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 13:00:23,187 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:00:23] "POST /api/parse-jd HTTP/1.1" 200 -
+2026-03-22 13:00:30,414 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:00:30] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 13:00:40,749 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:00:40] "POST /api/download-pdf HTTP/1.1" 200 -
+2026-03-22 13:02:23,232 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 13:02:25,945 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 13:04:39,877 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 13:04:42,734 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 13:04:42,806 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 13:04:42,807 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 13:04:42,812 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 13:04:51,399 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 13:04:56,513 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 13:04:56,560 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 13:04:56,572 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 13:04:56,872 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:04:56] "GET / HTTP/1.1" 200 -
+2026-03-22 13:04:57,085 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:04:57] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 13:04:59,635 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:04:59] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 13:05:49,739 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:05:49] "POST /api/parse-jd HTTP/1.1" 200 -
+2026-03-22 13:06:00,492 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:06:00] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 13:07:38,598 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 13:07:41,290 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 13:07:46,525 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 13:07:48,241 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 13:07:48,269 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 13:07:48,275 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 13:07:55,207 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 13:07:55,879 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 13:08:01,389 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 13:08:04,106 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 13:08:04,163 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 13:08:04,193 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 13:08:04,486 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:08:04] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 13:08:25,592 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:08:25] "POST /api/parse-jd HTTP/1.1" 200 -
+2026-03-22 13:08:35,115 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:08:35] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 13:10:56,567 [INFO] werkzeug:  * Detected change in 'C:\\PlacementProject\\app.py', reloading
+2026-03-22 13:10:59,328 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 13:14:24,552 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 13:14:26,500 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 13:14:26,558 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-22 13:14:26,559 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 13:14:26,563 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 13:14:33,927 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 13:14:36,907 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 13:14:36,940 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 13:14:36,953 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 13:14:37,127 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:14:37] "GET / HTTP/1.1" 200 -
+2026-03-22 13:14:37,354 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:14:37] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 13:14:39,356 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:14:39] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 13:14:54,611 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:14:54] "POST /api/parse-jd HTTP/1.1" 200 -
+2026-03-22 13:15:02,291 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:15:02] "POST /api/generate HTTP/1.1" 200 -
+2026-03-22 13:15:14,342 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:15:14] "POST /api/download-pdf HTTP/1.1" 200 -
+2026-03-22 13:15:17,901 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:15:17] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-22 13:15:19,967 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:15:19] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-22 13:15:21,914 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:15:21] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 13:15:22,392 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:15:22] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 13:15:23,231 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:15:23] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 13:16:31,442 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:31] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 13:16:32,512 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:32] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 13:16:34,302 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:34] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 13:16:35,108 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:35] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 13:16:36,185 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:36] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 13:16:37,153 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:37] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 13:16:37,592 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:37] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 13:16:38,089 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:38] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 13:16:38,654 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:38] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 13:16:39,339 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:39] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 13:16:39,726 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 13:16:39] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 22:40:35,389 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 22:40:44,342 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 22:40:44,399 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.161.65.178:5000
+2026-03-22 22:40:44,400 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-22 22:40:44,403 [INFO] werkzeug:  * Restarting with stat
+2026-03-22 22:40:52,264 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-22 22:40:55,496 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-22 22:40:55,579 [WARNING] werkzeug:  * Debugger is active!
+2026-03-22 22:40:55,600 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-22 22:42:48,372 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:42:48] "GET / HTTP/1.1" 200 -
+2026-03-22 22:42:48,688 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:42:48] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-22 22:43:33,441 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0844s
+2026-03-22 22:43:33,465 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:43:33] "POST /predict HTTP/1.1" 200 -
+2026-03-22 22:43:42,162 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0079s
+2026-03-22 22:43:42,163 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:43:42] "POST /predict HTTP/1.1" 200 -
+2026-03-22 22:44:04,570 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate bhavan | Time: 0.0097s
+2026-03-22 22:44:04,572 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:44:04] "POST /predict HTTP/1.1" 200 -
+2026-03-22 22:44:07,201 [INFO] PlacementPro_Kernel: Roadmap generated for Software Engineer at score 99.98%
+2026-03-22 22:44:07,254 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:44:07] "GET /roadmap/99.98/ HTTP/1.1" 200 -
+2026-03-22 22:44:20,298 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:44:20] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-22 22:44:22,635 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:44:22] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:44:23,766 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:44:23] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 22:44:25,527 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:44:25] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:44:26,225 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:44:26] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:44:29,804 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:44:29] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 22:46:02,449 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:46:02] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:46:03,101 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:46:03] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 22:46:03,552 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:46:03] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:46:04,065 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:46:04] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 22:58:25,344 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:25] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:58:25,994 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:25] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 22:58:53,735 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:53] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:58:54,467 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:54] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 22:58:54,941 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:54] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:58:55,306 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:55] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 22:58:55,912 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:55] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 22:58:56,162 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:56] "GET /interview-coach?q=leadership HTTP/1.1" 200 -
+2026-03-22 22:58:57,300 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:57] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:58:57,812 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:57] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 22:58:59,215 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:58:59] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:59:00,434 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:59:00] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:59:01,434 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:59:01] "GET /interview-coach?q=behavioral HTTP/1.1" 200 -
+2026-03-22 22:59:01,936 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:59:01] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 22:59:02,368 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 22:59:02] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-22 23:05:15,763 [INFO] werkzeug: 127.0.0.1 - - [22/Mar/2026 23:05:15] "GET /interview-coach?q=technical HTTP/1.1" 200 -
+2026-03-23 23:01:15,447 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-23 23:01:24,597 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-23 23:01:24,694 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.170.91.178:5000
+2026-03-23 23:01:24,695 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-03-23 23:01:24,701 [INFO] werkzeug:  * Restarting with stat
+2026-03-23 23:01:28,716 [INFO] PlacementPro_Kernel: Kernel Boot: Engaging Primary AI Model.
+2026-03-23 23:01:30,348 [INFO] PlacementPro_Kernel: System Launch Sequence Initiated: Placement Pro Enterprise v5.0.0
+2026-03-23 23:01:30,367 [WARNING] werkzeug:  * Debugger is active!
+2026-03-23 23:01:30,374 [INFO] werkzeug:  * Debugger PIN: 907-225-413
+2026-03-23 23:02:00,814 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:02:00] "GET / HTTP/1.1" 200 -
+2026-03-23 23:02:01,126 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:02:01] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-23 23:02:55,391 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate Rajeshwari Anandan | Time: 0.1404s
+2026-03-23 23:02:55,545 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:02:55] "POST /predict HTTP/1.1" 200 -
+2026-03-23 23:03:17,135 [INFO] PlacementPro_Kernel: Analysis Complete: Candidate Rajeshwari Anandan | Time: 0.0096s
+2026-03-23 23:03:17,141 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:03:17] "POST /predict HTTP/1.1" 200 -
+2026-03-23 23:03:27,134 [INFO] PlacementPro_Kernel: Roadmap generated for Software Engineer at score 96.02%
+2026-03-23 23:03:27,324 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:03:27] "GET /roadmap/96.02/ HTTP/1.1" 200 -
+2026-03-23 23:03:47,224 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:03:47] "GET / HTTP/1.1" 200 -
+2026-03-23 23:03:50,681 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:03:50] "GET /ats-scanner HTTP/1.1" 200 -
+2026-03-23 23:04:11,584 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:04:11] "GET / HTTP/1.1" 200 -
+2026-03-23 23:04:12,999 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:04:12] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-23 23:04:48,839 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:04:48] "POST /interview-coach HTTP/1.1" 200 -
+2026-03-23 23:04:59,828 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:04:59] "GET / HTTP/1.1" 200 -
+2026-03-23 23:05:01,306 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:05:01] "GET /interview-coach HTTP/1.1" 200 -
+2026-03-23 23:05:03,469 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:05:03] "GET / HTTP/1.1" 200 -
+2026-03-23 23:05:04,532 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:05:04] "GET /cover-letter HTTP/1.1" 200 -
+2026-03-23 23:06:10,765 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:06:10] "POST /api/parse-jd HTTP/1.1" 200 -
+2026-03-23 23:07:11,240 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:07:11] "POST /api/generate HTTP/1.1" 200 -
+2026-03-23 23:07:27,626 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:07:27] "GET / HTTP/1.1" 200 -
+2026-03-23 23:07:30,258 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:07:30] "GET /leaderboard HTTP/1.1" 200 -
+2026-03-23 23:07:40,027 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:07:40] "GET / HTTP/1.1" 200 -
+2026-03-23 23:07:41,111 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:07:41] "GET /prep-hub HTTP/1.1" 200 -
+2026-03-23 23:07:48,207 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:07:48] "GET / HTTP/1.1" 200 -
+2026-03-23 23:07:49,581 [INFO] werkzeug: 127.0.0.1 - - [23/Mar/2026 23:07:49] "GET /admin HTTP/1.1" 200 -

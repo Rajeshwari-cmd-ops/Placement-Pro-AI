@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Leaderboard | Placement Pro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-page);
+            min-height: 100vh;
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .clean-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 40px;
+        }
+
+        /* Leaderboard Table Styles */
+        .table {
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+        
+        .table th {
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 15px;
+        }
+
+        .table td {
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 15px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .table tr:last-child td { border-bottom: none; }
+        .table tbody tr { transition: background-color 0.2s; }
+        .table tbody tr:hover { background-color: #f8fafc; }
+
+        .avatar-circle {
+            width: 40px; height: 40px;
+            background-color: #eff6ff;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.1rem;
+        }
+
+        .role-badge {
+            background: #f1f5f9; color: var(--text-muted);
+            padding: 5px 12px; border-radius: 6px;
+            font-size: 0.8rem; font-weight: 600;
+            border: 1px solid var(--border-color);
+        }
+
+        .score-badge {
+            background: #ecfdf5; color: #059669;
+            padding: 6px 15px; border-radius: 20px;
+            font-weight: 700; font-size: 0.95rem;
+            border: 1px solid #a7f3d0;
+        }
+
+        .rank-medal { font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            
+            <div class="text-center mb-5">
+                <span class="badge bg-warning-subtle text-warning px-3 py-2 rounded-pill mb-3 fw-bold border border-warning-subtle">
+                    <i class="fas fa-crown me-1"></i> TOP PERFORMERS
+                </span>
+                <h2 class="fw-bold" style="color: var(--text-dark);">Global Leaderboard</h2>
+                <p class="text-muted">Rankings based on AI Readiness Scores and Mock Interview performance.</p>
+            </div>
+
+            <div class="clean-card p-0 overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-borderless">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="text-center" style="width: 80px;">Rank</th>
+                                <th>Candidate</th>
+                                <th>Target Role</th>
+                                <th class="text-center">Readiness Score</th>
+                                <th class="text-center">Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for candidate in candidates %}
+                            <tr>
+                                <td class="text-center">
+                                    {% if loop.index == 1 %} <span class="rank-medal">🥇</span>
+                                    {% elif loop.index == 2 %} <span class="rank-medal">🥈</span>
+                                    {% elif loop.index == 3 %} <span class="rank-medal">🥉</span>
+                                    {% else %} <span class="fw-bold text-muted">#{{ loop.index }}</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="avatar-circle">{{ candidate.name[0] }}</div>
+                                        <div class="fw-bold">{{ candidate.name }}</div>
+                                    </div>
+                                </td>
+                                <td><span class="role-badge">{{ candidate.role }}</span></td>
+                                <td class="text-center"><span class="score-badge">{{ candidate.score }}%</span></td>
+                                <td class="text-center">
+                                    {% if candidate.trend == 'up' %}
+                                        <i class="fas fa-arrow-trend-up text-success"></i>
+                                    {% elif candidate.trend == 'down' %}
+                                        <i class="fas fa-arrow-trend-down text-danger"></i>
+                                    {% else %}
+                                        <i class="fas fa-minus text-muted"></i>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="/" class="text-muted text-decoration-none small fw-semibold">
+                    <i class="fas fa-arrow-left me-1"></i> Return to Dashboard
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

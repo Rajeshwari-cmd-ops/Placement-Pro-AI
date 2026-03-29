@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise ATS Optimizer | Placement Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #f1f5f9; font-family: 'Inter', sans-serif; color: #1e293b; }
+        .ats-container { background: white; border-radius: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid #e2e8f0; }
+        .sidebar-accent { background: #f8fafc; border-right: 1px solid #e2e8f0; padding: 40px; }
+        
+        /* Circular Score Logic */
+        .score-circle { width: 160px; height: 160px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; margin: 0 auto; position: relative; }
+        .score-inner { width: 140px; height: 140px; background: white; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; }
+        
+        .badge-pill { border-radius: 50px; padding: 6px 16px; font-weight: 600; font-size: 0.8rem; }
+        .metric-card { background: white; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px; transition: 0.3s; }
+        .metric-card:hover { border-color: #3b82f6; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        
+        /* Input Toggles */
+        .nav-pills .nav-link { color: #64748b; font-weight: 600; border-radius: 50px; padding: 10px 25px; }
+        .nav-pills .nav-link.active { background: #3b82f6; color: white; }
+        
+        .upload-zone { border: 2px dashed #cbd5e1; border-radius: 16px; transition: 0.3s; cursor: pointer; }
+        .upload-zone:hover { border-color: #3b82f6; background: #eff6ff; }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h1 class="fw-extrabold text-dark m-0">ATS <span class="text-primary">Optimizer</span></h1>
+                <p class="text-muted">Rank higher in recruiter search results instantly.</p>
+            </div>
+            <a href="/" class="btn btn-outline-dark rounded-pill px-4 shadow-sm fw-bold">
+                <i class="fas fa-arrow-left me-2"></i> Dashboard
+            </a>
+        </div>
+
+        <div class="ats-container">
+            {% if score is none %}
+            <!-- INPUT STAGE -->
+            <div class="row g-0">
+                <div class="col-lg-4 sidebar-accent d-none d-lg-block">
+                    <h5 class="fw-bold mb-4">Why use this?</h5>
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span class="small fw-bold">Keyword Matching</span>
+                        <p class="small text-muted ps-4">Our AI compares your resume to thousands of job descriptions.</p>
+                    </div>
+                    <div class="mb-4">
+                        <i class="fas fa-check-circle text-success me-2"></i>
+                        <span class="small fw-bold">Verb Optimization</span>
+                        <p class="small text-muted ps-4">We check for "Impact Verbs" that recruiters love to see.</p>
+                    </div>
+                    <div class="p-4 bg-primary bg-opacity-10 rounded-4">
+                        <p class="small text-primary fw-bold mb-0"><i class="fas fa-lightbulb me-2"></i>Pro-Tip: Use PDF format for the best formatting score.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-8 p-5">
+                    <form method="POST" enctype="multipart/form-data">
+                        <label class="fw-bold mb-2">1. Select Target Career Path</label>
+                        <select name="role" class="form-select form-select-lg mb-4 rounded-4 shadow-sm border-0 bg-light">
+                            <option value="sde">Software Engineer (Backend/Core)</option>
+                            <option value="web">Full Stack / Web Developer</option>
+                            <option value="data">Data Scientist / ML Engineer</option>
+                        </select>
+
+                        <label class="fw-bold mb-2">2. How would you like to provide your resume?</label>
+                        <ul class="nav nav-pills mb-4 bg-light p-1 rounded-pill" id="inputTab" role="tablist">
+                            <li class="nav-item w-50">
+                                <button class="nav-link active w-100" data-bs-toggle="pill" data-bs-target="#upload-mode" type="button">Upload File</button>
+                            </li>
+                            <li class="nav-item w-50">
+                                <button class="nav-link w-100" data-bs-toggle="pill" data-bs-target="#write-mode" type="button">Paste Text</button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="pills-tabContent">
+                            <!-- File Upload -->
+                            <div class="tab-pane fade show active" id="upload-mode">
+                                <div class="upload-zone p-5 text-center position-relative">
+                                    <i class="fas fa-file-pdf fa-3x text-primary mb-3"></i>
+                                    <h6 class="fw-bold">Drop your file here or click to browse</h6>
+                                    <p class="small text-muted">Supports PDF and DOCX (Max 5MB)</p>
+                                    <input type="file" name="resume_file" class="form-control position-absolute top-0 start-0 w-100 h-100 opacity-0 cursor-pointer">
+                                </div>
+                            </div>
+                            <!-- Paste Text -->
+                            <div class="tab-pane fade" id="write-mode">
+                                <textarea name="resume_text" class="form-control rounded-4 bg-light border-0 p-4" rows="8" placeholder="Paste your entire resume text here..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-3 mt-4 fw-bold rounded-pill shadow-lg">
+                            Analyze & Optimize <i class="fas fa-bolt ms-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            {% else %}
+            <!-- RESULT STAGE -->
+            <div class="p-5">
+                <div class="row align-items-center mb-5 border-bottom pb-5">
+                    <div class="col-md-4 text-center">
+                        <div class="score-circle {% if score >= 75 %}bg-success{% elif score >= 50 %}bg-warning{% else %}bg-danger{% endif %} shadow" style="--p: {{ score }}%;">
+                            <div class="score-inner">
+                                <span class="fs-1 fw-extrabold m-0">{{ score }}%</span>
+                                <span class="small text-muted fw-bold">Overall Fit</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <h2 class="fw-bold mb-1">Analysis for <span class="text-primary">{{ role | upper }}</span></h2>
+                        <p class="text-muted">We compared your resume against the industry standard for this role. Here is how you can improve.</p>
+                        <div class="d-flex gap-3">
+                            <span class="badge badge-pill bg-light text-dark border">Length: Optimal</span>
+                            <span class="badge badge-pill bg-light text-dark border">Formatting: Clean</span>
+                            <span class="badge badge-pill bg-light text-dark border">Email: Found</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <!-- Technical Skills -->
+                    <div class="col-md-7">
+                        <div class="metric-card h-100">
+                            <h5 class="fw-bold mb-4"><i class="fas fa-code text-primary me-2"></i> Keyword Strength</h5>
+                            <div class="mb-4">
+                                <p class="small fw-bold text-success mb-2">KEYWORDS FOUND ({{ found|length }})</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% for skill in found %} <span class="badge badge-pill bg-success bg-opacity-10 text-success border border-success border-opacity-25">{{ skill }}</span> {% endfor %}
+                                </div>
+                            </div>
+                            <div>
+                                <p class="small fw-bold text-danger mb-2">MISSING CRITICAL KEYWORDS ({{ missing|length }})</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% for skill in missing %} <span class="badge badge-pill bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25">{{ skill }}</span> {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Verbs & Contact -->
+                    <div class="col-md-5">
+                        <div class="metric-card mb-4">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-rocket text-warning me-2"></i> Power Verbs</h5>
+                            {% if verbs %}
+                                <div class="d-flex flex-wrap gap-2">
+                                    {% for verb in verbs %} <span class="badge badge-pill bg-dark text-white">{{ verb }}</span> {% endfor %}
+                                </div>
+                            {% else %}
+                                <p class="small text-danger"><i class="fas fa-exclamation-circle me-1"></i> No action verbs found. Use words like <strong>Led, Achieved, Built</strong>.</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="metric-card">
+                            <h5 class="fw-bold mb-3"><i class="fas fa-user-check text-info me-2"></i> Contact Presence</h5>
+                            <div class="small">
+                                <div class="mb-2"><i class="fas {% if has_email %}fa-check-circle text-success{% else %}fa-times-circle text-danger{% endif %} me-2"></i> Professional Email</div>
+                                <div class="mb-2"><i class="fas {% if has_linkedin %}fa-check-circle text-success{% else %}fa-times-circle text-danger{% endif %} me-2"></i> LinkedIn Profile</div>
+                                <div><i class="fas {% if has_github %}fa-check-circle text-success{% else %}fa-times-circle text-danger{% endif %} me-2"></i> Portfolio / GitHub</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unique Section: The Optimizer AI -->
+                <div class="bg-dark rounded-4 p-4 text-white mb-5 shadow-lg">
+                    <h5 class="fw-bold text-primary mb-3"><i class="fas fa-robot me-2"></i> AI Recommendation</h5>
+                    <p class="mb-0 small opacity-75">
+                        Your resume shows a strong foundation in <span class="text-success fw-bold">{% for skill in found[:2] %}{{ skill }}{% if not loop.last %}, {% endif %}{% endfor %}</span>. 
+                        However, to pass the initial screening for <strong>{{ role }}</strong>, you should integrate at least 3 of your missing keywords into your <strong>"Professional Experience"</strong> section. 
+                        Focus on describing <em>results</em> rather than just tasks.
+                    </p>
+                </div>
+
+                <div class="text-center pb-4">
+                    <a href="/ats-scanner" class="btn btn-primary px-5 py-3 fw-bold rounded-pill shadow">
+                        <i class="fas fa-sync-alt me-2"></i> Start New Analysis
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Bootstrap JS for Toggles -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

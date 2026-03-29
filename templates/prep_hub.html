@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Prep Hub | Placement Pro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-page);
+            min-height: 100vh;
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+
+        .company-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            height: 100%;
+            transition: all 0.2s ease;
+        }
+
+        .company-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .company-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 20px;
+    /* This makes VS Code happy! */
+    background-color: var(--brand, #2563eb); 
+}
+
+        .difficulty-badge {
+            background: #f1f5f9;
+            color: var(--text-dark);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid var(--border-color);
+        }
+
+        .round-list {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 20px;
+        }
+
+        .round-list li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .round-list li i {
+            color: var(--primary);
+            margin-right: 8px;
+            font-size: 0.7rem;
+        }
+
+        .question-box {
+            background: #f8fafc;
+            border-left: 3px solid var(--primary);
+            padding: 12px 15px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            
+            <div class="text-center mb-5">
+                <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-3 fw-bold border border-primary-subtle">
+                    <i class="fas fa-book-open me-1"></i> INTERVIEW GUIDES
+                </span>
+                <h2 class="fw-bold" style="color: var(--text-dark);">Company Prep Hub</h2>
+                <p class="text-muted">Targeted interview patterns and top questions for major tech recruiters.</p>
+            </div>
+
+            <!-- CSS Grid for Company Cards -->
+            <div class="row g-4">
+                {% for company in companies %}
+                <div class="col-md-6">
+                    <div class="company-card">
+                        
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="company-icon shadow-sm" style="--brand: {{ company.brand_color }};">
+    <i class="fab {{ company.icon }} fa-fw"></i>
+    {% if 'fa-' not in company.icon %}<i class="fas {{ company.icon }} fa-fw"></i>{% endif %}
+</div>
+                            <span class="difficulty-badge">
+                                <i class="fas fa-fire text-warning me-1"></i> {{ company.difficulty }}
+                            </span>
+                        </div>
+
+                        <h4 class="fw-bold text-dark mb-3">{{ company.name }}</h4>
+                        
+                        <p class="text-dark small fw-bold mb-2 text-uppercase" style="letter-spacing: 0.5px;">Standard Rounds:</p>
+                        <ul class="round-list">
+                            {% for round in company.rounds %}
+                                <li><i class="fas fa-check-circle"></i> {{ round }}</li>
+                            {% endfor %}
+                        </ul>
+
+                        <p class="text-dark small fw-bold mb-2 text-uppercase mt-4" style="letter-spacing: 0.5px;">Most Asked Question:</p>
+                        <div class="question-box">
+                            "{{ company.top_question }}"
+                        </div>
+                        
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="/" class="text-muted text-decoration-none small fw-semibold">
+                    <i class="fas fa-arrow-left me-1"></i> Return to Dashboard
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

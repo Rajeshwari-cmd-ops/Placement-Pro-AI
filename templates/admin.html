@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault OS v4.0 | Enterprise Recruitment Intelligence</title>
+    
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --primary-glow: rgba(59, 130, 246, 0.5);
+            --bg-deep: #020617;
+            --card-surface: #0f172a;
+            --text-main: #f8fafc;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- SIDEBAR ARCHITECTURE --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #000000;
+            border-right: 1px solid #1e293b;
+            z-index: 1000;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            margin-left: var(--sidebar-width);
+            padding: 2.5rem;
+            min-height: 100vh;
+        }
+
+        .nav-link-custom {
+            color: #94a3b8;
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-link-custom i { margin-right: 12px; font-size: 1.1rem; }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+        }
+
+        /* --- METRIC WIDGETS --- */
+        .stat-card {
+            background: var(--card-surface);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100px;
+            height: 100px;
+            background: var(--accent-blue);
+            filter: blur(80px);
+            opacity: 0.1;
+        }
+
+        /* --- DATA TABLES --- */
+        .data-panel {
+            background: var(--card-surface);
+            border-radius: 24px;
+            border: 1px solid #1e293b;
+            padding: 2rem;
+        }
+
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .custom-table thead th {
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            padding: 1rem;
+            border-bottom: 2px solid #1e293b;
+        }
+
+        .custom-table tbody tr {
+            background: #1e293b;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .custom-table tbody tr td {
+            padding: 1.2rem 1rem;
+            border-top: 1px solid #334155;
+            border-bottom: 1px solid #334155;
+        }
+
+        .custom-table tbody tr td:first-child { border-left: 1px solid #334155; border-radius: 12px 0 0 12px; }
+        .custom-table tbody tr td:last-child { border-right: 1px solid #334155; border-radius: 0 12px 12px 0; }
+
+        .custom-table tbody tr:hover {
+            background: #2563eb15;
+            transform: scale(1.01);
+        }
+
+        /* --- MODAL DOSSIER --- */
+        .modal-glass {
+            background: rgba(15, 23, 42, 0.9) !important;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .progress-slim { height: 6px; border-radius: 10px; background: #334155; }
+
+        /* --- SYSTEM LOG --- */
+        .log-panel {
+            background: #000;
+            border-radius: 15px;
+            padding: 1.5rem;
+            font-family: 'Courier New', monospace;
+            height: 250px;
+            overflow-y: auto;
+            font-size: 0.85rem;
+            border: 1px solid #334155;
+            line-height: 1.6;
+        }
+
+        .log-entry { color: #10b981; margin-bottom: 6px; }
+        .log-entry.warn { color: #f59e0b; }
+        .log-entry.sys { color: #3b82f6; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+        <div class="mb-5 px-3">
+            <h4 class="fw-bold"><i class="fas fa-microchip text-primary me-2"></i>VAULT<span class="text-primary">OS</span></h4>
+            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill">Admin v4.0.1</span>
+        </div>
+
+        <nav class="flex-grow-1 nav" role="tablist">
+            <button class="nav-link-custom active" data-bs-toggle="tab" data-bs-target="#tab-analytics" role="tab">
+                <i class="fas fa-home"></i> Dashboard
+            </button>
+            <button class="nav-link-custom" data-bs-toggle="tab" data-bs-target="#tab-candidates" role="tab">
+                <i class="fas fa-user-graduate"></i> Candidates
+            </button>
+            <button class="nav-link-custom" data-bs-toggle="tab" data-bs-target="#tab-drives" role="tab">
+                <i class="fas fa-briefcase"></i> Job Drives
+            </button>
+            <button class="nav-link-custom" data-bs-toggle="tab" data-bs-target="#tab-logs" role="tab">
+                <i class="fas fa-terminal"></i> System Logs
+            </button>
+            <button class="nav-link-custom" data-bs-toggle="tab" data-bs-target="#tab-engine" role="tab">
+                <i class="fas fa-cog"></i> AI Engine
+            </button>
+        </nav>
+
+        <div class="mt-auto px-3 border-top border-secondary pt-4">
+            <div class="d-flex align-items-center mb-3">
+                <div class="rounded-circle bg-primary p-2 me-2 text-white fw-bold d-flex align-items-center justify-content-center" style="width: 35px; height: 35px; font-size: 0.8rem;">JD</div>
+                <div>
+                    <p class="mb-0 fw-bold small text-white">Lead Recruiter</p>
+                    <p class="mb-0 text-muted smaller" style="font-size: 0.7rem;">Session: 02h 45m</p>
+                </div>
+            </div>
+            <a href="/" class="btn btn-outline-danger w-100 btn-sm rounded-pill"><i class="fas fa-power-off me-1"></i> Exit Vault</a>
+        </div>
+    </aside>
+
+    <!-- MAIN INTERFACE -->
+    <main class="main-content">
+        
+        <!-- HEADER BAR -->
+        <header class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="fw-bold mb-1" id="page-title">Intelligence Overview</h2>
+                <p class="text-muted" id="page-subtitle">Real-time candidate metrics and predictive analytics.</p>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <div class="text-end d-none d-md-block">
+                    <p class="mb-0 fw-bold text-primary" id="live-time">00:00:00</p>
+                    <p class="mb-0 text-muted smaller"><i class="fas fa-satellite-dish me-1 text-success"></i>Server Online</p>
+                </div>
+                <button class="btn btn-primary rounded-pill px-4 shadow" onclick="generateReport()">
+                    <i class="fas fa-file-export me-2"></i> Batch Report
+                </button>
+            </div>
+        </header>
+
+        <div class="tab-content">
+            
+            <!-- TAB 1: DASHBOARD -->
+            <div class="tab-pane fade show active" id="tab-analytics" role="tabpanel">
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-users text-primary mb-3 fs-4"></i>
+                            <h6 class="text-muted fw-bold">TOTAL APPLICANTS</h6>
+                            <h2 class="fw-extrabold mb-0 text-white">{{ total | default('1,240') }}</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-chart-line text-success mb-3 fs-4"></i>
+                            <h6 class="text-muted fw-bold">AVG SCORE</h6>
+                            <h2 class="fw-extrabold mb-0 text-white">{{ avg | default('76') }}%</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-star text-warning mb-3 fs-4"></i>
+                            <h6 class="text-muted fw-bold">ELITE BATCH</h6>
+                            <h2 class="fw-extrabold mb-0 text-white">{{ high | default('42') }}</h2>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <i class="fas fa-clock mb-3 fs-4" style="color:var(--accent-purple);"></i>
+                            <h6 class="text-muted fw-bold">PENDING ACTIONS</h6>
+                            <h2 class="fw-extrabold mb-0 text-white">14</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-lg-8">
+                        <div class="data-panel">
+                            <h5 class="fw-bold mb-4">Batch Competency Distribution</h5>
+                            <canvas id="mainChart" height="250"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="data-panel h-100">
+                            <h5 class="fw-bold mb-4">Recent Alerts</h5>
+                            <div class="log-panel" id="mini-log">
+                                <div class="log-entry"> > New application from Bhavana</div>
+                                <div class="log-entry warn"> > Warning: High churn rate in Data Science</div>
+                                <div class="log-entry sys"> > AI Model re-trained on batch #402</div>
+                                <div class="log-entry"> > Exported CSV for HR Department</div>
+                                <div class="log-entry"> > Candidate CS2024-001 achieved 98% Readiness.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: CANDIDATE TABLE -->
+            <div class="tab-pane fade" id="tab-candidates" role="tabpanel">
+                <div class="data-panel shadow-lg">
+                    <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+                        <h5 class="fw-bold m-0"><i class="fas fa-table me-2"></i>Live Matrix</h5>
+                        <input type="text" id="searchInput" class="form-control w-25 rounded-pill bg-dark border-secondary text-white" placeholder="Search Matrix..." onkeyup="filterTable()">
+                    </div>
+                    <div class="table-responsive">
+                        <table class="custom-table" id="candidateTable">
+                            <thead>
+                                <tr>
+                                    <th>CANDIDATE NAME</th>
+                                    <th>OBJECTIVE ROLE</th>
+                                    <th>TECH INDEX</th>
+                                    <th>AI READINESS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for s in students %}
+                                <tr>
+                                    <td class="fw-bold text-white">{{ s.Name }}</td>
+                                    <td><span class="badge bg-secondary bg-opacity-25 text-secondary border border-secondary">{{ s.Role }}</span></td>
+                                    <td>
+                                        <div class="progress progress-slim">
+                                            <div class="progress-bar bg-info" style="--prog: {{ s.Technical }}%; width: var(--prog);"></div>
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold {% if s.Probability >= 75 %}text-success{% elif s.Probability >= 50 %}text-warning{% else %}text-danger{% endif %}">
+                                        {{ s.Probability }}%
+                                    </td>
+                                    <td>
+                                        <button class="btn btn-outline-primary btn-sm rounded-pill fw-bold" onclick="openProfile('{{ s.Name }}', '{{ s.Role }}', '{{ s.CGPA }}', '{{ s.Technical }}', '{{ s.Probability }}')">
+                                            DOSSIER
+                                        </button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: PLACEMENT DRIVES -->
+            <div class="tab-pane fade" id="tab-drives" role="tabpanel">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="stat-card border-start border-4 border-success">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4 class="fw-bold">Google India</h4>
+                                    <p class="text-muted">Software Development Engineer</p>
+                                </div>
+                                <span class="badge bg-success">Active</span>
+                            </div>
+                            <hr class="border-secondary">
+                            <p class="small text-muted"><i class="fas fa-filter me-2 text-primary"></i>Min Score: 85% | Matched: 12 Students</p>
+                            <button class="btn btn-outline-light w-100 btn-sm rounded-pill mt-3">Manage Pipeline</button>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="stat-card border-start border-4 border-warning">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h4 class="fw-bold">TCS Digital</h4>
+                                    <p class="text-muted">Full Stack Developer</p>
+                                </div>
+                                <span class="badge bg-warning text-dark">Upcoming</span>
+                            </div>
+                            <hr class="border-secondary">
+                            <p class="small text-muted"><i class="fas fa-filter me-2 text-primary"></i>Min Score: 70% | Matched: 45 Students</p>
+                            <button class="btn btn-outline-light w-100 btn-sm rounded-pill mt-3">Prepare Candidates</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: SYSTEM LOGS (FIXED) -->
+            <div class="tab-pane fade" id="tab-logs" role="tabpanel">
+                <div class="data-panel h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold m-0 text-white"><i class="fas fa-terminal text-success me-2"></i>Live System Output</h4>
+                        <button class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="fas fa-download me-2"></i> Export Logs (CSV)</button>
+                    </div>
+                    <div class="log-panel" style="height: 60vh;">
+                        <div class="log-entry sys"> > [SYS] Vault OS Initialized... Status: OK</div>
+                        <div class="log-entry"> > [AUTH] Lead Recruiter (JD) authenticated via secure token.</div>
+                        <div class="log-entry warn"> > [WARN] High API latency detected on NLP interview module. Auto-scaling initiated...</div>
+                        <div class="log-entry sys"> > [SYS] Auto-scaling complete. Latency normalized.</div>
+                        <div class="log-entry"> > [DATA] Synced 1,240 candidate profiles from central University Database.</div>
+                        <div class="log-entry"> > [AI] Calibrating predictive models for 'Software Engineer' role... Done.</div>
+                        <div class="log-entry"> > [ACTION] Automatically matched 12 students to Google India pipeline.</div>
+                        <div class="log-entry warn"> > [WARN] Student CS2024-103 attempted unauthorized access to Admin Route. Blocked.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 5: SYSTEM ENGINE -->
+            <div class="tab-pane fade" id="tab-engine" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="data-panel">
+                            <h4 class="fw-bold text-danger mb-4"><i class="fas fa-brain me-2"></i>Predictive Weight Configuration</h4>
+                            <p class="text-muted mb-5">Adjust how the AI calculates candidate readiness. Note: Changes impact live student scores instantly.</p>
+                            
+                            <div class="mb-5">
+                                <label class="form-label d-flex justify-content-between text-white fw-bold">Technical Proficiency <span class="text-info">40%</span></label>
+                                <input type="range" class="form-range" value="40">
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label d-flex justify-content-between text-white fw-bold">Academic Standings (CGPA) <span class="text-info">30%</span></label>
+                                <input type="range" class="form-range" value="30">
+                            </div>
+                            <div class="mb-5">
+                                <label class="form-label d-flex justify-content-between text-white fw-bold">Communication (NLP Score) <span class="text-info">30%</span></label>
+                                <input type="range" class="form-range" value="30">
+                            </div>
+                            <button class="btn btn-danger w-100 rounded-pill fw-bold py-3 mt-3 shadow" onclick="updateModel()">Save & Re-calibrate Core Engine</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FULL DOSSIER MODAL -->
+    <div class="modal fade" id="candidateModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content modal-glass rounded-5 overflow-hidden">
+                <div class="row g-0">
+                    <div class="col-md-4 bg-primary bg-opacity-10 p-5 text-center border-end border-secondary">
+                        <div class="bg-primary rounded-circle p-4 d-inline-block mb-4">
+                            <i class="fas fa-user-shield text-white fs-1"></i>
+                        </div>
+                        <h2 class="fw-extrabold text-white" id="m_name">NAME</h2>
+                        <p class="text-primary fw-bold" id="m_role">ROLE</p>
+                        <div class="mt-5">
+                            <h1 class="display-2 fw-extrabold text-success" id="m_prob">0%</h1>
+                            <p class="text-muted small">PREDICTIVE MATCHING INDEX</p>
+                        </div>
+                    </div>
+                    <div class="col-md-8 p-5">
+                        <h4 class="fw-bold mb-4 border-bottom border-secondary pb-3 text-white">Performance Dossier</h4>
+                        <div class="mb-4">
+                            <label class="small text-muted fw-bold mb-2">TECHNICAL AGGREGATE</label>
+                            <div class="progress" style="height: 12px; background: #334155;">
+                                <div class="progress-bar bg-info progress-bar-striped progress-bar-animated" id="m_tech_bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="row g-4 mt-2">
+                            <div class="col-6">
+                                <div class="p-4 bg-dark border border-secondary rounded-4 text-center">
+                                    <h6 class="text-muted small">ACADEMICS</h6>
+                                    <h3 class="fw-bold text-white mb-0" id="m_cgpa">0.0</h3>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-4 bg-dark border border-secondary rounded-4 text-center">
+                                    <h6 class="text-muted small">STATUS</h6>
+                                    <h3 class="fw-bold text-warning mb-0">QUALIFIED</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-5 p-4 bg-primary bg-opacity-10 border border-primary border-opacity-25 rounded-4">
+                            <p class="mb-0 small text-light"><strong>System Insight:</strong> This candidate's profile aligns with the top 5% of historical placements. Highly recommended for rapid interview slotting.</p>
+                        </div>
+                        <div class="mt-5 d-flex gap-3">
+                            <button class="btn btn-primary rounded-pill px-4 fw-bold flex-grow-1" onclick="alert('Interview Invite Dispatched via Email!')">Invite to Interview</button>
+                            <button class="btn btn-outline-light rounded-pill px-4" data-bs-dismiss="modal">Close File</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS ENGINE -->
+    <script>
+        // 1. Dynamic Title Switching for Tabs
+        document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(tab => {
+            tab.addEventListener('shown.bs.tab', function (event) {
+                const tabText = event.target.innerText.trim();
+                document.getElementById('page-title').innerText = tabText;
+                document.getElementById('page-subtitle').innerText = `Viewing metrics and operations for ${tabText}`;
+            });
+        });
+
+        // 2. Clock Logic
+        function startTime() {
+            const today = new Date();
+            let h = today.getHours();
+            let m = today.getMinutes();
+            let s = today.getSeconds();
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+            document.getElementById('live-time').innerHTML = `<i class="far fa-clock me-2"></i>${h}:${m}:${s}`;
+            setTimeout(startTime, 1000);
+        }
+        startTime();
+
+        // 3. Data Chart Visualization
+        const ctx = document.getElementById('mainChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Batch 1', 'Batch 2', 'Batch 3', 'Batch 4', 'Batch 5'],
+                datasets: [{
+                    label: 'Avg Skill Level',
+                    data: [65, 78, 72, 85, 90],
+                    borderColor: '#3b82f6',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { 
+                    y: { grid: { color: '#1e293b' }, ticks: { color: '#64748b' } },
+                    x: { grid: { display: false }, ticks: { color: '#64748b' } }
+                }
+            }
+        });
+
+        // 4. Search & Interaction
+        function filterTable() {
+            let input = document.getElementById("searchInput").value.toLowerCase();
+            let rows = document.querySelectorAll("#candidateTable tbody tr");
+            rows.forEach(row => {
+                row.style.display = row.innerText.toLowerCase().includes(input) ? "" : "none";
+            });
+        }
+
+        function openProfile(name, role, cgpa, tech, prob) {
+            document.getElementById('m_name').innerText = name;
+            document.getElementById('m_role').innerText = role;
+            document.getElementById('m_cgpa').innerText = cgpa + " / 10.0";
+            document.getElementById('m_prob').innerText = prob + "%";
+            document.getElementById('m_tech_bar').style.width = tech + "%";
+            new bootstrap.Modal(document.getElementById('candidateModal')).show();
+        }
+
+        function generateReport() {
+            alert("Compiling Master PDF Report for Batch Analysis... This may take a few seconds.");
+        }
+
+        function updateModel() {
+            alert("AI Model re-calibration started based on new weights. Please wait...");
+        }
+    </script>
+</body>
+</html>

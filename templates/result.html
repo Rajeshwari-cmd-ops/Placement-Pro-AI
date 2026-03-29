@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnostic Result | Placement Pro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .clean-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Jinja Dynamic Theme Colors */
+        .theme-danger { color: var(--danger); }
+        .theme-warning { color: var(--warning); }
+        .theme-success { color: var(--success); }
+
+        .bg-theme-danger { background-color: var(--danger); }
+        .bg-theme-warning { background-color: var(--warning); }
+        .bg-theme-success { background-color: var(--success); }
+
+        /* Sleek Progress Bar */
+        .score-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .custom-progress-track {
+            height: 12px;
+            background: #f1f5f9;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 25px 0;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+        
+        .custom-progress-fill {
+            height: 100%;
+            border-radius: 20px;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Button Grid */
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-action {
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary-action {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
+        }
+        .btn-primary-action:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .btn-secondary-action {
+            background-color: white;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary-action:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+            color: var(--primary);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .action-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Jinja Logic to determine color and text based on score -->
+{% set color_class = 'success' if prob >= 75 else 'warning' if prob >= 50 else 'danger' %}
+{% set status_text = 'Excellent Readiness' if prob >= 75 else 'Good Potential' if prob >= 50 else 'Focus Required' %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            
+            <div class="clean-card text-center">
+                <!-- Header -->
+                <span class="badge bg-{{ color_class }} bg-opacity-10 text-{{ color_class }} px-3 py-2 rounded-pill mb-3 fw-bold border border-{{ color_class }} border-opacity-25">
+                    <i class="fas fa-chart-line me-1"></i> AI DIAGNOSTIC REPORT
+                </span>
+                
+                <h2 class="fw-bold mb-4" style="color: var(--text-dark);">Placement Probability</h2>
+
+                <!-- Main Score Area -->
+                <div class="py-4">
+                    <div class="score-display theme-{{ color_class }}">{{ prob }}%</div>
+                    <h4 class="fw-bold theme-{{ color_class }}">{{ status_text }}</h4>
+                    
+                    <div class="custom-progress-track">
+                        <div class="custom-progress-fill bg-theme-{{ color_class }}" style="width: 0%;" id="scoreBar"></div>
+                    </div>
+
+                    <p class="text-muted small px-md-4 mt-3" style="line-height: 1.6;">
+                        Our machine learning model has analyzed your profile for the <strong>{{ student.Role if student and student.Role else 'Target Role' }}</strong> position. Based on historical data from 1000+ candidates, your current readiness is highlighted above.
+                    </p>
+                </div>
+
+                <hr style="border-color: var(--border-color); margin: 10px 0 30px 0;">
+
+                <!-- Clean, 2x2 Action Button Grid -->
+                <div class="action-grid">
+                    <!-- Button 1: Dynamic Roadmap -->
+                    <a href="{{ url_for('career_pathway_generator', prob=prob, role=student.Role if student else 'Software Engineer') }}" class="btn-action btn-primary-action">
+                        <i class="fas fa-map-marked-alt"></i> View My Roadmap
+                    </a>
+
+                    <!-- Button 2: Mock Interview -->
+                    <a href="{{ url_for('interview_coach') }}" class="btn-action btn-primary-action" style="background-color: var(--text-dark);">
+                        <i class="fas fa-user-tie"></i> Start Mock Interview
+                    </a>
+
+                    <!-- Button 3: Download PDF (If you have this route, otherwise it's just visual for now) -->
+                    <button class="btn-action btn-secondary-action" onclick="window.print()">
+                        <i class="fas fa-file-pdf text-danger"></i> Save PDF Report
+                    </button>
+
+                    <!-- Button 4: Recalculate -->
+                    <a href="/" class="btn-action btn-secondary-action">
+                        <i class="fas fa-redo text-secondary"></i> Re-Calculate
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Recruiter Vault Link -->
+            <div class="text-center mt-4">
+                <a href="/admin" class="text-muted text-decoration-none small fw-semibold">
+                    <i class="fas fa-user-shield me-1"></i> Recruiter Vault
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    // Animate the progress bar when the page loads
+    document.addEventListener("DOMContentLoaded", function() {
+        setTimeout(function() {
+            document.getElementById('scoreBar').style.width = '{{ prob }}%';
+        }, 300);
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Pro | Career Intelligence</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+   <style>
+    :root {
+    --primary: #2563eb; /* Clean, bright blue */
+    --primary-hover: #1d4ed8;
+    --bg-page: #f8fafc; /* Very soft off-white */
+    --card-bg: #ffffff; /* Pure white */
+    --text-dark: #0f172a; /* Soft black for high readability */
+    --text-muted: #64748b; /* Gray for labels */
+    --border-color: #e2e8f0;
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--bg-page);
+    color: var(--text-dark);
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Page Headers */
+h1 { color: var(--text-dark); }
+.text-muted { color: var(--text-muted) !important; }
+
+/* The Main White Container */
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04); /* Very soft shadow */
+    padding: 40px;
+    margin-bottom: 40px;
+}
+
+/* Section Headings inside the card */
+h5.border-bottom {
+    color: var(--text-dark);
+    border-color: var(--border-color) !important;
+    font-size: 1.1rem;
+}
+
+/* Form Labels & Inputs - High Contrast */
+.form-label { 
+    font-weight: 600; 
+    color: var(--text-muted); 
+    font-size: 0.85rem; 
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+.form-control, .form-select { 
+    background-color: #ffffff; 
+    border: 1px solid #cbd5e1; 
+    color: var(--text-dark);
+    border-radius: 10px; 
+    padding: 14px; 
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+}
+
+.form-control::placeholder {
+    color: #94a3b8;
+}
+
+.form-control:focus, .form-select:focus { 
+    background-color: #ffffff;
+    border-color: var(--primary); 
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); 
+    outline: none;
+}
+
+/* Predict Button - Solid Blue, No Gradients */
+.btn-predict {
+    background-color: var(--primary);
+    color: white; 
+    border: none; 
+    padding: 16px; 
+    border-radius: 12px;
+    font-weight: 700; 
+    font-size: 1.1rem; 
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.btn-predict:hover { 
+    background-color: var(--primary-hover);
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3); 
+    color: white;
+}
+
+/* App Menu Links (The 6 Grid Buttons) */
+.app-link-btn {
+    background: #ffffff; 
+    border: 1px solid var(--border-color); 
+    border-radius: 16px; 
+    padding: 20px 10px; 
+    transition: all 0.3s ease; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.01);
+}
+
+.app-link-btn div {
+    color: var(--text-dark);
+}
+
+.app-link-btn:hover { 
+    background: #eff6ff; /* Soft blue on hover */
+    transform: translateY(-4px); 
+    border-color: #bfdbfe; 
+    box-shadow: 0 8px 15px rgba(37, 99, 235, 0.1); 
+}
+
+/* Floating Chatbot Styles */
+.chat-btn {
+    position: fixed; bottom: 30px; right: 30px;
+    width: 60px; height: 60px; border-radius: 50%;
+    background-color: var(--primary);
+    color: white; font-size: 24px; border: none;
+    box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+    cursor: pointer; z-index: 1000; transition: transform 0.3s;
+}
+.chat-btn:hover { transform: scale(1.1); background-color: var(--primary-hover); }
+
+.chat-window {
+    position: fixed; bottom: 100px; right: 30px;
+    width: 350px; background: #ffffff; border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    display: none; flex-direction: column; overflow: hidden;
+    z-index: 1000; border: 1px solid var(--border-color);
+}
+.chat-header {
+    background-color: var(--primary);
+    color: white; padding: 15px 20px; font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.chat-body {
+    height: 300px; padding: 20px; overflow-y: auto;
+    background: var(--bg-page); display: flex; flex-direction: column; gap: 10px;
+}
+.chat-msg { max-width: 80%; padding: 10px 15px; border-radius: 12px; font-size: 0.9rem; line-height: 1.4; }
+.msg-bot { background: #ffffff; color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid var(--border-color); }
+.msg-user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+
+.chat-footer { padding: 15px; background: #ffffff; border-top: 1px solid var(--border-color); display: flex; gap: 10px; }
+.chat-input { flex: 1; border: 1px solid #cbd5e1; border-radius: 20px; padding: 10px 15px; outline: none; background: var(--bg-page); color: var(--text-dark); }
+.chat-input:focus { border-color: var(--primary); background: #ffffff; }
+.chat-send { background: var(--primary); color: white; border: none; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.chat-send:hover { background: var(--primary-hover); }
+</style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="text-center mb-5">
+                <h1 class="fw-bold" style="color: #1e293b;">Placement <span style="color: var(--primary);">Pro</span></h1>
+                <p class="text-muted">AI-Powered Career Intelligence & Readiness Predictor</p>
+            </div>
+
+            <div class="glass-card">
+                <!-- AI Prediction Form -->
+                <form action="/predict" method="POST">
+                    
+                    <!-- CORRECTED Profile Section -->
+                    <h5 class="fw-bold mb-4 border-bottom pb-2">Student Profile</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="name" class="form-control" placeholder="e.g. John Doe" required>
+                        </div>
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <label class="form-label">Roll Number</label>
+                            <input type="text" name="roll" class="form-control" placeholder="e.g. CS2024-001" required>
+                        </div>
+                        
+                        <!-- NEW Advanced Role Selector -->
+                        <div class="col-md-4">
+                            <label class="form-label text-primary"><i class="fas fa-bullseye me-1"></i> Target Role</label>
+                            <select name="role" class="form-select fw-bold border-primary shadow-sm text-primary" required>
+                                <optgroup label="Software Engineering">
+                                    <option value="Software Engineer">Software Engineer (Backend/Core)</option>
+                                    <option value="Full Stack Dev">Full Stack Developer</option>
+                                    <option value="Frontend Dev">Frontend / UI Developer</option>
+                                    <option value="Mobile App Dev">Mobile App Developer</option>
+                                </optgroup>
+                                <optgroup label="Data & Cloud">
+                                    <option value="Data Scientist">Data Scientist / ML</option>
+                                    <option value="Data Analyst">Data Analyst</option>
+                                    <option value="Cloud Architect">Cloud Architect / AWS</option>
+                                    <option value="DevOps Engineer">DevOps Engineer</option>
+                                </optgroup>
+                                <optgroup label="Specialized Roles">
+                                    <option value="Cybersecurity">Cybersecurity Analyst</option>
+                                    <option value="Product Manager">Product Manager</option>
+                                    <option value="UI/UX Designer">UI/UX Designer</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- RESTORED Academic Data Section -->
+                    <h5 class="fw-bold mt-5 mb-4 border-bottom pb-2">Academic & Skills Data</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">CGPA (6.0 - 10.0)</label>
+                            <input type="number" step="0.01" name="cgpa" class="form-control" placeholder="8.5" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Technical Score (1-100)</label>
+                            <input type="number" name="technical" class="form-control" placeholder="85" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Aptitude Score (1-100)</label>
+                            <input type="number" name="aptitude" class="form-control" placeholder="75" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <label class="form-label">Comm. (1-10)</label>
+                            <input type="number" name="comm" class="form-control" placeholder="8" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Internships</label>
+                            <input type="number" name="intern" class="form-control" placeholder="1" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Projects</label>
+                            <input type="number" name="projects" class="form-control" placeholder="3" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Certifications</label>
+                            <input type="number" name="certs" class="form-control" placeholder="2" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-predict w-100 mt-3 shadow-sm">
+                        <i class="fas fa-brain me-2"></i> Predict Career Readiness
+                    </button>
+                </form>
+                
+                <!-- The Sleek 6-Button App Menu (Perfect 3x2 Grid) -->
+          <!-- The Sleek 6-Button App Menu (Perfect 3x2 Grid) -->
+<div class="row mt-5 pt-4 border-top g-3">
+    <!-- 1. ATS Scanner -->
+    <div class="col-md-4">
+        <a href="/ats-scanner" class="text-decoration-none text-dark fw-bold app-link-btn text-center shadow-sm">
+            <div><i class="fas fa-file-contract text-danger mb-2 fs-4 d-block"></i> ATS Scanner</div>
+        </a>
+    </div>
+
+    <!-- 2. AI Interview Coach (Single, Clean Link) -->
+    <div class="col-md-4">
+        <a href="{{ url_for('interview_coach') }}" class="text-decoration-none text-dark fw-bold app-link-btn text-center shadow-sm">
+            <div><i class="fas fa-graduation-cap text-success mb-2 fs-4 d-block"></i> AI Interview Coach</div>
+        </a>
+    </div>
+
+    <!-- 3. AI Cover Letter -->
+    <div class="col-md-4">
+        <a href="/cover-letter" class="text-decoration-none text-dark fw-bold app-link-btn text-center shadow-sm">
+            <div><i class="fas fa-envelope-open-text text-info mb-2 fs-4 d-block"></i> Cover Letter Builder</div>
+        </a>
+    </div>
+
+    <!-- 4. Global Leaderboard -->
+    <div class="col-md-4">
+        <a href="/leaderboard" class="text-decoration-none text-dark fw-bold app-link-btn text-center shadow-sm">
+            <div><i class="fas fa-trophy text-warning mb-2 fs-4 d-block"></i> Global Leaderboard</div>
+        </a>
+    </div>
+
+    <!-- 5. Company Prep Hub -->
+    <div class="col-md-4">
+        <a href="/prep-hub" class="text-decoration-none text-dark fw-bold app-link-btn text-center shadow-sm">
+            <div><i class="fas fa-book-open text-primary mb-2 fs-4 d-block"></i> Company Prep Hub</div>
+        </a>
+    </div>
+
+    <!-- 6. Recruiter Vault (Admin) -->
+    <div class="col-md-4">
+        <a href="/admin" class="text-decoration-none text-dark fw-bold app-link-btn text-center shadow-sm">
+            <div><i class="fas fa-user-shield text-muted mb-2 fs-4 d-block"></i> Recruiter Vault</div>
+        </a>
+    </div>
+</div>      
+
+<!-- Chat Button -->
+<button class="chat-btn" onclick="toggleChat()"><i class="fas fa-comment-dots"></i></button>
+
+<!-- Chat Window -->
+<div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+        <span><i class="fas fa-robot me-2"></i> Pro Assistant</span>
+        <i class="fas fa-times" style="cursor: pointer;" onclick="toggleChat()"></i>
+    </div>
+    <div class="chat-body" id="chatBody">
+        <div class="chat-msg msg-bot">Hi there! 👋 I'm your AI Assistant. Need help with your resume or interview prep?</div>
+    </div>
+    <div class="chat-footer">
+        <input type="text" id="chatInput" class="chat-input" placeholder="Type a message..." onkeypress="handleEnter(event)">
+        <button class="chat-send" onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script>
+    // Chatbot JavaScript Logic
+    function toggleChat() {
+        const chatWindow = document.getElementById('chatWindow');
+        chatWindow.style.display = chatWindow.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function handleEnter(event) {
+        if (event.key === 'Enter') sendMessage();
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('chatInput');
+        const message = input.value.trim();
+        if (!message) return;
+
+        // 1. Display User Message
+        const chatBody = document.getElementById('chatBody');
+        chatBody.innerHTML += `<div class="chat-msg msg-user">${message}</div>`;
+        input.value = '';
+        chatBody.scrollTop = chatBody.scrollHeight; // Scroll to bottom
+
+        // 2. Send to Python Backend
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            });
+            const data = await response.json();
+            
+            // 3. Display Bot Reply
+            setTimeout(() => {
+                chatBody.innerHTML += `<div class="chat-msg msg-bot">${data.reply}</div>`;
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 500); // Add a tiny 0.5s delay so it feels like it's "thinking"
+
+        } catch (error) {
+            console.error("Chat error:", error);
+        }
+    }
+</script>
+
+</body>
+</html>

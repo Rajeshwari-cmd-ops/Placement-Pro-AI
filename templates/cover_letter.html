@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cover Letter Forge | Placement Pro</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-light: #f8fafc;
+            --card-white: #ffffff;
+            --primary-blue: #2563eb;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .forge-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .attractive-card {
+            background: var(--card-white);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            height: 100%;
+        }
+
+        .form-label {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            background-color: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            color: var(--text-dark) !important;
+            border-radius: 12px;
+            padding: 0.8rem;
+            transition: 0.2s;
+        }
+
+        .btn-forge {
+            background: var(--primary-blue);
+            border: none;
+            color: white;
+            font-weight: 700;
+            border-radius: 12px;
+            padding: 1rem;
+            transition: 0.3s;
+        }
+
+        #output-container {
+    background: #ffffff;
+    border-top: 5px solid #2563eb; /* A nice professional blue top-border */
+    padding: 4rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    color: #1e293b;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    line-height: 1.6;
+}
+
+        .section-header {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="forge-container">
+    <header class="mb-4 d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="fw-bold mb-0">Cover Letter <span class="text-primary">Forge</span></h2>
+            <p class="text-muted">Generate a tailored professional letter in seconds.</p>
+        </div>
+        <a href="/" class="btn btn-outline-secondary btn-sm rounded-pill px-4 fw-bold">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+        </a>
+    </header>
+
+    <div class="row g-4">
+        <!-- Configuration Column -->
+        <div class="col-lg-5">
+            <div class="attractive-card">
+                <div class="section-header"><i class="fas fa-sliders-h"></i> Configuration</div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Quick Analyze JD</label>
+                    <textarea id="jd_input" class="form-control" rows="3" placeholder="Paste Job Description..."></textarea>
+                    <button class="btn btn-sm btn-outline-primary w-100 mt-2 rounded-pill fw-bold" onclick="parseJD()">
+                        <i class="fas fa-wand-sparkles me-1"></i> Auto-Fill Details
+                    </button>
+                </div>
+
+                <div class="row">
+                    <div class="col-6 mb-3"><label class="form-label">Company</label><input type="text" id="company" class="form-control"></div>
+                    <div class="col-6 mb-3"><label class="form-label">Role</label><input type="text" id="role" class="form-control"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="name" class="form-control">
+                </div>
+
+                <div class="row">
+                    <div class="col-6 mb-3"><label class="form-label">Email</label><input type="email" id="email" class="form-control"></div>
+                    <div class="col-6 mb-3"><label class="form-label">Phone</label><input type="text" id="phone" class="form-control"></div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Core Skills</label>
+                    <input type="text" id="skills" class="form-control" placeholder="e.g. Python, SQL">
+                </div>
+
+                <button class="btn btn-forge w-100" id="generate-btn" onclick="startGeneration()">
+                    GENERATE DOCUMENT <i class="fas fa-chevron-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Output Column -->
+        <div class="col-lg-7">
+            <div class="attractive-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="section-header mb-0 text-dark"><i class="fas fa-file-alt text-primary"></i> Generated Letter</div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-sm btn-light border px-3 rounded-pill fw-bold" onclick="copyToClipboard()">
+                            <i class="far fa-copy me-1"></i> Copy
+                        </button>
+                        <button class="btn btn-sm btn-primary px-3 rounded-pill fw-bold" onclick="downloadAsPDF()">
+                            <i class="fas fa-file-pdf me-1"></i> PDF
+                        </button>
+                    </div>
+                </div>
+                <div id="output-container">
+                    <span class="text-muted fst-italic">Generated content will appear here...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function parseJD() {
+    const jdText = document.getElementById('jd_input').value;
+    if(!jdText) return alert("Please paste a JD first");
+    const btn = event.target;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+    try {
+        const response = await fetch('/api/parse-jd', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({jd: jdText})
+        });
+        const data = await response.json();
+        document.getElementById('company').value = data.company || "";
+        document.getElementById('role').value = data.role || "";
+        document.getElementById('skills').value = data.skills || "";
+        btn.innerHTML = '<i class="fas fa-check"></i> Done';
+        setTimeout(() => btn.innerHTML = '<i class="fas fa-wand-sparkles me-1"></i> Auto-Fill Details', 2000);
+    } catch (e) { btn.innerHTML = 'Error'; }
+}
+
+async function startGeneration() {
+    const output = document.getElementById('output-container');
+    const btn = document.getElementById('generate-btn');
+    const payload = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        company: document.getElementById('company').value,
+        role: document.getElementById('role').value,
+        skills: document.getElementById('skills').value,
+        jd: document.getElementById('jd_input').value
+    };
+    
+    if(!payload.name || !payload.company) return alert("Please fill in Name and Company");
+
+    output.innerHTML = "";
+    btn.disabled = true;
+    btn.innerHTML = "GENERATING...";
+    
+    try {
+        const response = await fetch('/api/generate', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+        });
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        
+        while (true) {
+            const {value, done} = await reader.read();
+            if (done) break;
+            const chunk = decoder.decode(value);
+            const lines = chunk.split('\n\n');
+            lines.forEach(line => {
+                if (line.startsWith('data: ')) {
+                    const jsonString = line.replace('data: ', '').trim();
+                    if (jsonString === '[DONE]') return;
+                    try {
+                        const data = JSON.parse(jsonString);
+                        if (data.type === 'content_block_delta') {
+                            output.innerText += data.delta.text;
+                            output.scrollTop = output.scrollHeight;
+                        }
+                    } catch(e) {}
+                }
+            });
+        }
+    } catch (e) { output.innerText = "Connection Error."; }
+    finally { btn.disabled = false; btn.innerHTML = "GENERATE DOCUMENT <i class='fas fa-chevron-right ms-2'></i>"; }
+}
+
+function copyToClipboard() {
+    const text = document.getElementById('output-container').innerText;
+    navigator.clipboard.writeText(text);
+    alert("Copied to clipboard!");
+}
+
+async function downloadAsPDF() {
+    const text = document.getElementById('output-container').innerText;
+    if(!text || text.includes("Generated content")) return alert("Please generate a letter first!");
+
+    try {
+        const response = await fetch('/api/download-pdf', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ text: text })
+        });
+
+        if (response.ok) {
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "Cover_Letter_PlacementPro.pdf";
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+        } else {
+            alert("Failed to generate PDF.");
+        }
+    } catch (e) {
+        alert("Error connecting to PDF service.");
+    }
+}
+</script>
+
+</body>
+</html>
