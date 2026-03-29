@@ -296,49 +296,58 @@ class AIPlacementEngine:
 
     def execute_inference(self, profile):
         """Performs predictive analysis on candidate features."""
-        feature_vector = np.array([[
-            profile['CGPA'], profile['Aptitude'], profile['Technical'], 
-            profile['Communication'], profile['Internships'], 
-            profile['Projects'], profile['Certifications']
-        ]])
+        import pandas as pd
+        
+        feature_vector = pd.DataFrame([{
+            'CGPA': profile['CGPA'], 
+            'Aptitude': profile['Aptitude'], 
+            'Technical': profile['Technical'], 
+            'Communication': profile['Communication'], 
+            'Internships': profile['Internships'], 
+            'Projects': profile['Projects'], 
+            'Certifications': profile['Certifications']
+        }])
         
         if self.kernel:
             probability = self.kernel.predict_proba(feature_vector)[0][1]
             return round(float(probability * 100), 2)
         
-        # Heuristic Scoring Fallback Logic (Simulation of AI)
+        # Heuristic Fallback
         base_score = (profile['CGPA'] * 4.5) + (profile['Technical'] * 0.35) + (profile['Aptitude'] * 0.2)
         modifier = (profile['Internships'] * 5) + (profile['Projects'] * 3)
-        final_prob = min(max(base_score + modifier, 0), 100)
-        return round(final_prob, 2)
-def persist_result(self, profile, prob):
-        """Asynchronously writes results to Supabase Cloud Database."""
+        return round(min(max(base_score + modifier, 0), 100), 2)    
+    def persist_result(self, raw_name, profile, prob, target_role):
+        """Cloud Persistence Module: Fixed Indentation and Column Mapping."""
         status = "ELITE" if prob >= 75 else "STRONG" if prob >= 50 else "DEVELOPING"
         
-        # 1. Prepare the Data Payload 
-        # Ensure these keys match your Supabase column names EXACTLY
-        candidate_data = {
-            "name": profile.get('name', 'Anonymous'),
-            "cgpa": float(profile.get('CGPA', 0)),
-            "technical": int(profile.get('Technical', 0)),
-            "aptitude": int(profile.get('Aptitude', 0)),
-            "communication": int(profile.get('Communication', 0)),
-            "projects": int(profile.get('Projects', 0)),
-            "internships": int(profile.get('Internships', 0)),
-            "score": float(prob),
-            "status": status
-            # 'created_at' is handled automatically by Supabase if set to now()
+        db_data = {
+            "Name": raw_name or "Anonymous",
+            "Role": target_role,
+            "CGPA": profile['CGPA'],
+            "Technical": profile['Technical'],
+            "Aptitude": profile['Aptitude'],
+            "Communication": profile['Communication'],
+            "Internships": profile['Internships'],
+            "Projects": profile['Projects'],
+            "Certifications": profile['Certifications'],
+            "Probability": prob,
+            "Status": status
+            # 'id' and 'created_at' are auto-handled by Supabase
         }
-
-        # 2. Execute Cloud Insert
+        
         try:
-            response = supabase.table("candidates").insert(candidate_data).execute()
-            logger.info(f"Cloud Sync Successful: {candidate_data['name']} saved to Supabase.")
-            return response
+            supabase.table("candidates").insert(db_data).execute()
+            logger.info(f"Cloud Sync Successful for {raw_name}")
         except Exception as e:
-            logger.error(f"Supabase Sync Failed: {e}")
-            return None
+            logger.error(f"Cloud DB Error: {e}")
+
+# Global Engine Initialization
 ai_kernel = AIPlacementEngine()
+    
+            
+
+# ADD THIS LINE RIGHT HERE:
+
 # ==============================================================================
 # 4. PRIMARY APPLICATION ROUTING (WEB LAYER)
 # ==============================================================================
@@ -348,60 +357,63 @@ ai_kernel = AIPlacementEngine()
 def home_gateway():
     """Universal Landing Page for Placement Pro."""
     return render_template('index.html')
-
+# ==============================================================================
+# 4. PRIMARY APPLICATION ROUTING (WEB LAYER)
+# ==============================================================================
 @app.route('/predict', methods=['POST'])
-def process_candidate_analysis():
-    """Main predictive endpoint for student assessment."""
-    start_time = time.time()
+def process_prediction():
+    """
+    Universal Predict Route.
+    Now renders the Diagnostic Report (result.html) instead of redirecting.
+    """
     try:
-        # Sanitize and Validate Input
+        # 1. Collect Data from the HTML Form
         raw_data = request.form.to_dict()
-        validated_profile = DataValidation.validate_profile(raw_data)
+        user_name = raw_data.get('name', 'Anonymous Candidate')
+        target_role = raw_data.get('role', 'Software Engineer')
         
+        # 2. Validate Numbers/CGPA
+        validated_profile = DataValidation.validate_profile(raw_data)
         if not validated_profile:
-            flash("Invalid Data Format. Please check your inputs.", "danger")
+            flash("Invalid inputs. Please check your scores.", "danger")
             return redirect(url_for('home_gateway'))
 
-        # Perform AI Inference
+        # --- IMPORTANT: Add the Role to the profile so the HTML can see it ---
+        validated_profile['Role'] = target_role
+
+        # 3. Step 1: Execute AI Inference
         probability = ai_kernel.execute_inference(validated_profile)
-        ai_kernel.persist_result(validated_profile, probability)
         
-        # Meta-Data Generation
-        tier = "Elite Ready" if probability >= 75 else "Strong Candidate" if probability >= 50 else "Focus Required"
-        exec_time = round(time.time() - start_time, 4)
+        # 4. Step 2: Persist to Supabase Cloud
+        ai_kernel.persist_result(user_name, validated_profile, probability, target_role)
         
-        logger.info(f"Analysis Complete: Candidate {raw_data.get('name')} | Time: {exec_time}s")
-        return render_template('result.html', prob=probability, status=tier, student=validated_profile)
+        # 5. Step 3: RENDER the Diagnostic Report Page
+        # We pass 'prob' and 'student' (which now contains the Role)
+        return render_template('result.html', prob=probability, student=validated_profile)
         
     except Exception as e:
-        logger.error(f"Routing Failure in Predict: {e}")
-        return render_template('index.html', error="System error during Kernel processing.")
+        logger.error(f"Predict Route Error: {e}")
+        return render_template('index.html', error="System error during processing.")
+
+
+
 @app.route('/roadmap/<prob>/')
 @app.route('/roadmap/<prob>/<path:role>')
 def career_pathway_generator(prob, role=None):
     """
-    Dynamic generation of professional growth roadmaps.
-    Supports optional 'role' parameter with Software Engineer as default.
+    Dynamic Roadmap Generator.
+    This is the endpoint Flask was looking for!
     """
     try:
-        # 1. Standardize the Probability
         score = float(prob)
-        
-        # 2. Fallback Logic: If role is missing or empty, default to SDE
-        if not role or role.strip() == "":
+        if not role or role == "None":
             role = "Software Engineer"
             
-        # 3. Intelligence Tiering
         tier = "elite" if score >= 75 else "strong" if score >= 50 else "focus"
         
-        # 4. Knowledge Retrieval from KnowledgeBase
-        # Using .get() ensures that if a weird role is passed, it won't crash
+        # Get data from KnowledgeBase
         path_data = KnowledgeBase.ROADMAPS.get(role, KnowledgeBase.ROADMAPS["Software Engineer"])
-        
-        # 5. Salary Projection
         salary_index = "15-30 LPA" if score >= 75 else "6-12 LPA" if score >= 50 else "3.5-5 LPA"
-        
-        logger.info(f"Roadmap generated for {role} at score {score}%")
         
         return render_template('roadmap.html', 
                                prob=score, 
@@ -410,8 +422,7 @@ def career_pathway_generator(prob, role=None):
                                salary=salary_index)
                                
     except Exception as e:
-        logger.error(f"Roadmap Logic Fault: {e}")
-        # If something goes wrong, send them back with a friendly error
+        logger.error(f"Roadmap Error: {e}")
         return redirect(url_for('home_gateway'))
 
 @app.route('/ats-scanner', methods=['GET', 'POST'])
@@ -566,28 +577,16 @@ def secure_vault_entrance():
 
 @app.route('/vault-os')
 def recruiter_vault_dashboard():
-    """Executive Dashboard for Recruitment Analytics."""
     if not session.get('vault_auth'):
         return redirect(url_for('secure_vault_entrance'))
-        
-    if not os.path.exists(SystemConfig.LOG_FILE):
-        return render_template('admin.html', total=0, avg=0, students=[])
-
     try:
-        df = pd.read_csv(SystemConfig.LOG_FILE)
-        # Data Hygiene Logic
-        df['Probability'] = pd.to_numeric(df['Probability'], errors='coerce').fillna(0)
-        
-        batch_context = {
-            "total": len(df),
-            "avg": round(df['Probability'].mean(), 1) if not df.empty else 0,
-            "high": len(df[df['Probability'] >= 75]),
-            "students": df.to_dict(orient='records')
-        }
-        return render_template('admin.html', **batch_context)
-    except Exception as e:
-        logger.error(f"Vault Read Failure: {e}")
-        return "Internal Database Corruption Error. Access System Logs."
+        res = supabase.table("candidates").select("*").execute()
+        students = res.data
+        total = len(students)
+        avg = round(sum(s['Probability'] for s in students)/total, 1) if total > 0 else 0
+        return render_template('admin.html', total=total, avg=avg, students=students)
+    except:
+        return "Cloud connection failure."
 
 @app.route('/terminate-auth')
 def system_logout():

@@ -1,0 +1,21 @@
+# --- 1. Security (The most important part) ---
+.env
+.env.example
+
+# --- 2. Local System Logs ---
+# We don't want to upload your private audit history
+logs/system_audit.log
+dataset/prediction_log.csv
+
+# --- 3. Python Environment ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- 4. Large Model Files ---
+# If your .pkl file is bigger than 100MB, uncomment the line below:
+# model/placement_model.pkl
+
+# --- 5. OS Clutter ---
+.DS_Store
