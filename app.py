@@ -16,45 +16,42 @@ import uuid
 import json
 import io
 import time
+from datetime import datetime
 
 
 # --- Enterprise Libraries ---
 try:
-    # Change your existing Flask import to this:
     from flask import Flask, render_template, request, redirect, url_for, session, send_file, jsonify, flash, Response, stream_with_context
     import pandas as pd
-    from datetime import datetime
     import numpy as np
     import joblib
     import PyPDF2
     import docx
     from textblob import TextBlob
-    from supabase import create_client, Client
     from werkzeug.utils import secure_filename
+    from fpdf import FPDF
+    import google.generativeai as genai
+    from dotenv import load_dotenv
+    from supabase import create_client, Client
 except ImportError as e:
-    print(f"CRITICAL: Missing Dependency -> {e}. Run 'pip install flask pandas numpy joblib PyPDF2 python-docx textblob'")
-
+    print(f"CRITICAL: Missing Dependency -> {e}. Run 'pip install flask pandas numpy joblib PyPDF2 python-docx textblob fpdf google-generativeai supabase python-dotenv'")
+load_dotenv()
 # ==============================================================================
 # 1. GLOBAL SYSTEM CONFIGURATION
 # ==============================================================================
-
 class SystemConfig:
     """Encapsulates Environment Variables and Project Constants."""
     APP_NAME = "Placement Pro Enterprise"
-    VERSION = "5.0.0"
-    SUPABASE_URL = os.getenv("SUPABASE_URL")
-    SUPABASE_KEY = os.getenv("SUPABASE_ANON_KEY")
+    VERSION = "5.1.0 Cloud Edition"
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'titan_core_access_2026_x99_secure'
     
     # Directory Infrastructure
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
-    DATA_FOLDER = os.path.join(BASE_DIR, 'dataset')
     MODEL_FOLDER = os.path.join(BASE_DIR, 'model')
     LOG_DIR = os.path.join(BASE_DIR, 'logs')
     
-    # Persistent Storage Assets
-    LOG_FILE = os.path.join(DATA_FOLDER, 'prediction_log.csv')
+    # Persistent Storage Assets (Cloud replaced CSVs)
     MODEL_PATH = os.path.join(MODEL_FOLDER, 'placement_model.pkl')
     
     # Security Protocols
@@ -63,15 +60,18 @@ class SystemConfig:
     ADMIN_PASS = "pro2026"
     API_TOKEN = "PRO_API_TOKEN_2026_TITAN_X"
 
+    # Cloud & AI Credentials
+    SUPABASE_URL = os.environ.get("SUPABASE_URL")
+    SUPABASE_KEY = os.environ.get("SUPABASE_ANON_KEY")
+    GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY")
+
 # Automatic Workspace Provisioning
-for folder_path in [SystemConfig.UPLOAD_FOLDER, SystemConfig.DATA_FOLDER, 
-                    SystemConfig.MODEL_FOLDER, SystemConfig.LOG_DIR]:
+for folder_path in [SystemConfig.UPLOAD_FOLDER, SystemConfig.MODEL_FOLDER, SystemConfig.LOG_DIR]:
     if not os.path.exists(folder_path):
         os.makedirs(folder_path, exist_ok=True)
 
 # Flask Kernel Initialization
 app = Flask(__name__)
-supabase: Client = create_client(SystemConfig.SUPABASE_URL, SystemConfig.SUPABASE_KEY)
 app.config.from_object(SystemConfig)
 
 # Multi-Channel Logging Configuration
@@ -85,6 +85,20 @@ logging.basicConfig(
 )
 logger = logging.getLogger("PlacementPro_Kernel")
 
+# Initialize Cloud Database (Supabase)
+if SystemConfig.SUPABASE_URL and SystemConfig.SUPABASE_KEY:
+    supabase: Client = create_client(SystemConfig.SUPABASE_URL, SystemConfig.SUPABASE_KEY)
+else:
+    supabase = None
+    logger.error("CRITICAL: Supabase credentials missing from .env file!")
+
+# Initialize Google Gemini
+if SystemConfig.GOOGLE_API_KEY:
+    genai.configure(api_key=SystemConfig.GOOGLE_API_KEY)
+    gemini_model = genai.GenerativeModel('gemini-1.5-flash')
+else:
+    gemini_model = None
+    logger.warning("WARNING: Google API Key missing. Generative features offline.")
 # ==============================================================================
 # 2. EXPANDED KNOWLEDGE REPOSITORY (TITAN DATA BANK)
 # ==============================================================================
@@ -324,7 +338,7 @@ def persist_result(self, profile, prob):
         except Exception as e:
             logger.error(f"Supabase Sync Failed: {e}")
             return None
-
+ai_kernel = AIPlacementEngine()
 # ==============================================================================
 # 4. PRIMARY APPLICATION ROUTING (WEB LAYER)
 # ==============================================================================
@@ -1026,13 +1040,13 @@ JD CONTEXT: {jd[:500]}
 
 @app.route('/leaderboard')
 def leaderboard():
-    top_candidates = [
-        {"name": "Sarah Jenkins", "role": "Data Scientist", "score": 98, "trend": "up", "color": "success"},
-        {"name": "Rahul Sharma", "role": "Full Stack Dev", "score": 95, "trend": "up", "color": "success"},
-        {"name": "Priya Patel", "role": "Software Engineer", "score": 88, "trend": "up", "color": "success"}
-    ]
+    if supabase:
+        response = supabase.table("candidates").select("Name, Role, Probability").order("Probability", desc=True).limit(5).execute()
+        top_candidates = response.data
+    else:
+        top_candidates = []
     return render_template('leaderboard.html', candidates=top_candidates)
-
+    
 
 @app.route('/prep-hub')
 def prep_hub():
